@@ -42,7 +42,7 @@
 
 <script>
     // CONFIGURACIÓN DEL CLIENTE (Edita estos datos para cada comercio)
-    const TELEFONO_TIENDA = "584120000000"; // Formato internacional sin '+'
+    const TELEFONO_TIENDA = "584121682676"; // Formato internacional sin '+'
     const PRODUCTOS = [
         { id: 1, nombre: "Combo Perros Calientes (10 unid)", desc: "Pan, salchichas, salsas y papitas", precio: 8.50 },
         { id: 2, nombre: "Queso Blanco Semiduro (1 Kg)", desc: "Fresco del día, ideal para rallar", precio: 5.20 },
@@ -104,7 +104,7 @@
             }
         });
         mensaje += `\n*Total: $${total.toFixed(2)}*\n\n¿Me confirman disponibilidad y datos de pago?`;
-        const url = `https://wa.me{TELEFONO_TIENDA}?text=${encodeURIComponent(mensaje)}`;
+        const url = `https://wa.me{584121682676}?text=${encodeURIComponent(mensaje)}`;
         window.open(url, "_blank");
     }
 
