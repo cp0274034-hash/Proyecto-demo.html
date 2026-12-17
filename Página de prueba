@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Digital con Fotos - Demo Maturín</title>
+    <style>
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body { margin: 0; background: #f3f4f6; color: #1f2937; padding-bottom: 100px; }
+        header { background: #111827; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 20; }
+        header h1 { margin: 0; font-size: 1.2rem; text-align: center; }
+        header p { margin: 4px 0 10px; font-size: 0.8rem; color: #9ca3af; text-align: center; }
+        .search-box { max-width: 600px; margin: 0 auto; }
+        input[type="text"] { width: 100%; padding: 10px 14px; border-radius: 8px; border: none; font-size: 0.92rem; }
+        .tasa-bar { background: #1f2937; color: #d1d5db; font-size: 0.82rem; padding: 7px 16px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .tasa-bar input { width: 75px; padding: 4px 6px; border-radius: 4px; border: 1px solid #4b5563; background: #111827; color: #fff; font-weight: bold; text-align: center; }
+        .container { max-width: 600px; margin: 14px auto; padding: 0 12px; }
+        .card { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 12px; display: flex; gap: 12px; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+        .card img { width: 82px; height: 82px; object-fit: cover; border-radius: 10px; background: #e5e7eb; flex-shrink: 0; }
+        .info { flex: 1; }
+        .info h3 { margin: 0 0 4px; font-size: 0.98rem; color: #111827; }
+        .info p { margin: 0 0 6px; font-size: 0.82rem; color: #6b7280; line-height: 1.3; }
+        .prices { display: flex; gap: 10px; align-items: baseline; }
+        .price-usd { font-weight: 800; color: #059669; font-size: 1.05rem; }
+        .price-bs { font-size: 0.82rem; color: #4b5563; font-weight: 600; }
+        .controls { display: flex; align-items: center; gap: 6px; }
+        button.qty { width: 32px; height: 32px; border: none; border-radius: 8px; background: #e5e7eb; font-weight: bold; font-size: 1.1rem; cursor: pointer; }
+        button.qty.add { background: #111827; color: #fff; }
+        .footer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 12px 16px; box-shadow: 0 -2px 10px rgba(0,0,0,0.12); display: flex; justify-content: space-between; align-items: center; max-width: 600px; margin: 0 auto; z-index: 20; }
+        .btn-wa { background: #25D366; color: #fff; border: none; padding: 12px 18px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+        .btn-wa:disabled { background: #9ca3af; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🍔 Express Burger & Bodegón</h1>
+    <p>📍 Maturín • Delivery y Retiro • Pago Móvil / Divisas / Cashea</p>
+    <div class="search-box">
+        <input type="text" id="buscador" placeholder="🔍 Buscar hamburguesa, combo, bebida..." oninput="renderProductos()">
+    </div>
+</header>
+
+<div class="tasa-bar">
+    <span>Tasa BCV del día (Bs/$):</span>
+    <input type="number" id="tasa-input" step="0.01" value="50.00" oninput="renderProductos()">
+</div>
+
+<div class="container" id="product-list"></div>
+
+<div class="footer-bar">
+    <div>
+        <div style="font-size: 0.78rem; color: #6b7280;">Total estimado:</div>
+        <div style="font-size: 1.15rem; font-weight: 800;" id="total-usd">$0.00</div>
+        <div style="font-size: 0.85rem; color: #059669; font-weight: 700;" id="total-bs">Bs. 0,00</div>
+    </div>
+    <button class="btn-wa" id="send-btn" onclick="enviarPedido()" disabled>Pedir por WhatsApp</button>
+</div>
+
+<script>
+    // 👇 CAMBIA ESTE NÚMERO POR TU WHATSAPP REAL (sin el +)
+    const TELEFONO_TIENDA = "584120000000"; 
+
+    const PRODUCTOS = [
+        { 
+            id: 1, 
+            nombre: "Hamburguesa Doble Carne", 
+            desc: "Doble carne a la parrilla, queso cheddar, tocineta y papas fritas", 
+            precio: 6.50,
+            img: "https://unsplash.com"
+        },
+        { 
+            id: 2, 
+            nombre: "Combo Perros Calientes (4 unid)", 
+            desc: "Con queso amarillo, papitas, cebolla, salsas y refresco 1.5L", 
+            precio: 5.00,
+            img: "https://unsplash.com"
+        },
+        { 
+            id: 3, 
+            nombre: "Ración de Tequeños (12 unid)", 
+            desc: "Full queso blanco llanero con salsa tártara de la casa", 
+            precio: 4.50,
+            img: "https://unsplash.com"
+        },
+        { 
+            id: 4, 
+            nombre: "Pizza Familiar Pepperoni", 
+            desc: "8 porciones, extra queso mozzarella y borde relleno", 
+            precio: 11.00,
+            img: "https://unsplash.com"
+        },
+        { 
+            id: 5, 
+            nombre: "Refresco 2 Litros Bien Frío", 
+            desc: "Coca-Cola, Chinotto o Frescolita", 
+            precio: 2.20,
+            img: "https://unsplash.com"
+        }
+    ];
+
+    let carrito = {};
+
+    function renderProductos() {
+        const texto = document.getElementById("buscador").value.toLowerCase();
+        const tasa = parseFloat(document.getElementById("tasa-input").value) || 0;
+        const lista = document.getElementById("product-list");
+
+        const filtrados = PRODUCTOS.filter(p => 
+            p.nombre.toLowerCase().includes(texto) || p.desc.toLowerCase().includes(texto)
+        );
+
+        lista.innerHTML = filtrados.map(p => {
+            const cant = carrito[p.id] || 0;
+            const precioBs = (p.precio * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            return `
+                <div class="card">
+                    <img src="${p.img}" alt="${p.nombre}">
+                    <div class="info">
+                        <h3>${p.nombre}</h3>
+                        <p>${p.desc}</p>
+                        <div class="prices">
+                            <span class="price-usd">$${p.precio.toFixed(2)}</span>
+                            <span class="price-bs">Bs. ${precioBs}</span>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <button class="qty" onclick="cambiarCant(${p.id}, -1)">-</button>
+                        <span style="min-width: 20px; text-align: center; font-weight: 700;">${cant}</span>
+                        <button class="qty add" onclick="cambiarCant(${p.id}, 1)">+</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+        actualizarTotal();
+    }
+
+    function cambiarCant(id, delta) {
+        carrito[id] = (carrito[id] || 0) + delta;
+        if (carrito[id] <= 0) delete carrito[id];
+        renderProductos();
+    }
+
+    function actualizarTotal() {
+        const tasa = parseFloat(document.getElementById("tasa-input").value) || 0;
+        let total = 0;
+        let items = 0;
+        PRODUCTOS.forEach(p => {
+            if (carrito[p.id]) {
+                total += p.precio * carrito[p.id];
+                items += carrito[p.id];
+            }
+        });
+        const totalBs = (total * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("total-usd").innerText = `$${total.toFixed(2)}`;
+        document.getElementById("total-bs").innerText = `Bs. ${totalBs}`;
+        document.getElementById("send-btn").disabled = items === 0;
+    }
+
+    function enviarPedido() {
+        const tasa = parseFloat(document.getElementById("tasa-input").value) || 0;
+        let mensaje = "Hola, me gustaría hacer el siguiente pedido desde su catálogo web:\n\n";
+        let total = 0;
+        PRODUCTOS.forEach(p => {
+            if (carrito[p.id]) {
+                const sub = p.precio * carrito[p.id];
+                total += sub;
+                mensaje += `• ${carrito[p.id]}x ${p.nombre} ($${sub.toFixed(2)})\n`;
+            }
+        });
+        const totalBs = (total * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        mensaje += `\n*Total Divisas: $${total.toFixed(2)}*`;
+        mensaje += `\n*Total Bolívares (Tasa ${tasa}): Bs. ${totalBs}*\n\n¿Me confirman disponibilidad y datos de pago?`;
+        const url = `https://wa.me/584121682676?text=${encodeURIComponent(mensaje)}`;
+        window.open(url, "_blank");
+    }
+
+    renderProductos();
+</script>
+</body>
+</html>
