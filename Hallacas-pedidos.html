@@ -613,6 +613,17 @@
     var texto = "¡Hola! 🎄 Vengo del catálogo y quiero consultar precio y disponibilidad de: *" + producto + "*.";
     abrirWhatsApp(tel, texto);
   }
+  (function() {
+    var form = document.getElementById("seccion-form");
+    var dulces = document.getElementById("grid-dulces");
+    if (form && dulces && form.parentNode) {
+      var filtros = dulces.previousElementSibling;
+      var titulo = filtros ? filtros.previousElementSibling : null;
+      if (titulo) form.parentNode.appendChild(titulo);
+      if (filtros) form.parentNode.appendChild(filtros);
+      form.parentNode.appendChild(dulces);
+    }
+  })();
 
 </script>
 </body>
