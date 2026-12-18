@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor Navideño - Pedidos de Hallacas</title>
+<style>
+  :root { --rojo: #8b0000; --verde: #1b4d3e; --dorado: #d4af37; --wa: #25D366; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: #fdfaf5; color: #222; padding-bottom: 40px; }
+  header { background: linear-gradient(135deg, var(--rojo), #b30000); color: #fff; text-align: center; padding: 25px 15px; border-bottom: 4px solid var(--dorado); }
+  header h1 { color: #f9e79f; font-size: 1.8rem; margin-bottom: 5px; }
+  .badge { display: inline-block; background: var(--verde); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; margin-top: 10px; border: 1px solid var(--dorado); }
+  .container { max-width: 820px; margin: 20px auto; padding: 0 15px; }
+  h2 { text-align: center; color: var(--rojo); margin: 22px 0 15px; border-bottom: 2px solid var(--dorado); padding-bottom: 6px; font-size: 1.3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; border: 2px solid var(--dorado); box-shadow: 0 3px 10px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+  .card img { width: 100%; height: 210px; object-fit: cover; background: #f3e9d2; border-bottom: 2px solid var(--dorado); display: block; }
+  .card-body { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .card h3 { color: var(--rojo); margin-bottom: 6px; font-size: 1.2rem; }
+  .card p { font-size: 0.92rem; color: #555; margin-bottom: 12px; line-height: 1.4; }
+  .precio { font-size: 1.5rem; font-weight: bold; color: var(--verde); margin-bottom: 12px; }
+  .controles { display: flex; align-items: center; justify-content: space-between; background: #f2f2f2; padding: 8px 12px; border-radius: 8px; }
+  .btn-group { display: flex; align-items: center; gap: 12px; }
+  .btn-cant { background: var(--rojo); color: #fff; border: none; width: 38px; height: 38px; border-radius: 8px; font-size: 1.3rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .btn-cant:active { transform: scale(0.95); }
+  .cant-num { font-size: 1.2rem; font-weight: bold; min-width: 24px; text-align: center; }
+  .form-box { background: #fff; padding: 20px; border-radius: 12px; border-top: 5px solid var(--verde); box-shadow: 0 3px 10px rgba(0,0,0,0.08); margin-top: 25px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.95rem; }
+  .field input, .field textarea { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+  .total-box { background: #f9f5eb; border: 1px dashed var(--dorado); padding: 15px; border-radius: 8px; text-align: center; margin: 15px 0; }
+  .total-precio { font-size: 1.6rem; font-weight: bold; color: var(--rojo); margin-top: 4px; }
+  .wa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 550px) { .wa-grid { grid-template-columns: 1fr; } }
+  .btn-wa { background: var(--wa); color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; width: 100%; box-shadow: 0 3px 6px rgba(37, 211, 102, 0.3); }
+  .btn-wa:hover { background: #1ebe5d; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎄 ¡SABOR NAVIDEÑO! 🎄</h1>
+  <p>Ricas Hallacas Caseras por Encargo</p>
+  <div class="badge">✨ 100% Tradicionales • Trabajamos por Pedidos</div>
+</header>
+
+<div class="container">
+  <h2>Nuestra Preparación 100% Casera</h2>
+  <div class="grid">
+    <div class="card">
+      <img id="foto-ingredientes" alt="Ingredientes frescos para hallacas">
+      <div class="card-body" style="text-align:center;"><strong>Ingredientes frescos del día</strong></div>
+    </div>
+    <div class="card">
+      <img id="foto-armado" alt="Hallaca tradicional abierta">
+      <div class="card-body" style="text-align:center;"><strong>Guiso bien resuelto y masa suave</strong></div>
+    </div>
+    <div class="card">
+      <img id="foto-listas" alt="Hallacas envueltas en hoja de plátano">
+      <div class="card-body" style="text-align:center;"><strong>Listas para tu mesa navideña</strong></div>
+    </div>
+  </div>
+
+  <h2>Selecciona tu Pedido</h2>
+  <div class="grid">
+    <div class="card">
+      <img id="prod-individual" alt="Hallaca Tradicional">
+      <div class="card-body">
+        <div>
+          <h3>🫔 Hallaca Tradicional (Unidad)</h3>
+          <p>Masa suavita onotada, guiso bien resuelto, aceitunas, pasas, huevo, papa, cebolla y pimentón.</p>
+        </div>
+        <div>
+          <div class="precio">$4 <small style="font-size:0.85rem;color:#666">c/u</small></div>
+          <div class="controles">
+            <span>Cantidad:</span>
+            <div class="btn-group">
+              <button type="button" class="btn-cant" onclick="cambiar('unidad', -1)">-</button>
+              <span class="cant-num" id="cant-unidad">0</span>
+              <button type="button" class="btn-cant" onclick="cambiar('unidad', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img id="prod-combo" alt="Combo Navideño Familiar">
+      <div class="card-body">
+        <div>
+          <h3>🎁 Combo Familiar (12x11)</h3>
+          <p><strong>Lleva 12 Hallacas y Paga 11.</strong> Ahorras $4. Ideal para compartir en familia.</p>
+        </div>
+        <div>
+          <div class="precio">$44 <small style="font-size:0.85rem;color:#666">(Antes $48)</small></div>
+          <div class="controles">
+            <span>Combos:</span>
+            <div class="btn-group">
+              <button type="button" class="btn-cant" onclick="cambiar('combo', -1)">-</button>
+              <span class="cant-num" id="cant-combo">0</span>
+              <button type="button" class="btn-cant" onclick="cambiar('combo', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-box">
+    <h2 style="margin-top:0">Datos para tu Encargo</h2>
+    <div class="field">
+      <label for="nombre">Tu Nombre:</label>
+      <input type="text" id="nombre" placeholder="Ej. María González">
+    </div>
+    <div class="field">
+      <label for="direccion">Dirección / Zona de Entrega:</label>
+      <input type="text" id="direccion" placeholder="Escribe tu ciudad, sector o dirección exacta...">
+    </div>
+    <div class="field">
+      <label for="fecha">Fecha y hora deseada:</label>
+      <input type="text" id="fecha" placeholder="Ej. 24 de diciembre en la tarde">
+    </div>
+    <div class="field">
+      <label for="notas">Notas adicionales (opcional):</label>
+      <textarea id="notas" rows="2" placeholder="Alguna indicación especial para tu pedido..."></textarea>
+    </div>
+
+    <div class="total-box">
+      <div id="detalle">No has seleccionado productos aún</div>
+      <div class="total-precio" id="total">Total: $0</div>
+    </div>
+
+    <div class="wa-grid">
+      <button type="button" class="btn-wa" onclick="pedir('584148775725')">📲 Pedir al +58 414-8775725</button>
+      <button type="button" class="btn-wa" onclick="pedir('584249691676')">📲 Pedir al +58 424-9691676</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function wikiImg(archivo) {
+    return ["https:", "", "commons.wikimedia.org", "wiki", "Special:FilePath", archivo + "?width=600"].join("/");
+  }
+
+  document.getElementById("foto-ingredientes").src = wikiImg("Hallaca_ingredients.jpg");
+  document.getElementById("foto-armado").src = wikiImg("Hallaca_navidad_(cropped).jpg");
+  document.getElementById("foto-listas").src = wikiImg("Foto_de_hallacas.jpg");
+  document.getElementById("prod-individual").src = wikiImg("Hallaca_navidad_(cropped).jpg");
+  document.getElementById("prod-combo").src = wikiImg("Hallacas_con_pan_de_jamon,_plato_Venezuelano.jpg");
+
+  var cant = { unidad: 0, combo: 0 };
+
+  function cambiar(tipo, d) {
+    cant[tipo] = Math.max(0, cant[tipo] + d);
+    document.getElementById("cant-" + tipo).innerText = cant[tipo];
+    var tot = (cant.unidad * 4) + (cant.combo * 44);
+    var hallacas = cant.unidad + (cant.combo * 12);
+    document.getElementById("detalle").innerText = hallacas > 0
+      ? "Total: " + hallacas + " hallacas seleccionadas"
+      : "No has seleccionado productos aún";
+    document.getElementById("total").innerText = "Total: $" + tot;
+  }
+
+  function pedir(tel) {
+    var tot = (cant.unidad * 4) + (cant.combo * 44);
+    if (tot === 0) {
+      alert("Por favor, selecciona al menos una hallaca o combo antes de enviar tu pedido.");
+      return;
+    }
+    var nom = document.getElementById("nombre").value.trim() || "No indicado";
+    var dir = document.getElementById("direccion").value.trim() || "Por coordinar";
+    var fecha = document.getElementById("fecha").value.trim() || "Por coordinar";
+    var notas = document.getElementById("notas").value.trim() || "Ninguna";
+    var hallacas = cant.unidad + (cant.combo * 12);
+
+    var msg = "🎄 *NUEVO PEDIDO DE HALLACAS* 🎄\n\n";
+    msg += "👤 *Cliente:* " + nom + "\n";
+    msg += "📍 *Dirección/Zona:* " + dir + "\n";
+    msg += "📅 *Fecha:* " + fecha + "\n\n";
+    msg += "🛒 *Detalle del pedido:*\n";
+    if (cant.unidad > 0) msg += "• " + cant.unidad + "x Hallaca Individual ($" + (cant.unidad * 4) + ")\n";
+    if (cant.combo > 0) msg += "• " + cant.combo + "x Combo Familiar 12x11 ($" + (cant.combo * 44) + ")\n";
+    msg += "\n📦 *Total hallacas:* " + hallacas + " unidades\n";
+    msg += "💰 *Total a pagar:* $" + tot + "\n";
+    msg += "📝 *Notas:* " + notas;
+
+    var dominioWa = "api." + "whatsapp" + ".com";
+    var urlWa = "https://" + dominioWa + "/send?phone=" + tel + "&text=" + encodeURIComponent(msg);
+    window.location.href = urlWa;
+  }
+</script>
+</body>
+</html>
