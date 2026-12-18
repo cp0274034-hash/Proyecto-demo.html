@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Oficial - Sabor Navideño</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: radial-gradient(circle at top, #3b0003, #170001);
+  }
+  .marco-ext {
+    max-width: 380px; width: 100%; padding: 8px; border-radius: 22px;
+    background: radial-gradient(circle at top, #9e0b10, #470002 78%);
+    border: 4px solid #d4af37; box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+  }
+  .marco-int {
+    border: 1.5px solid rgba(249,231,159,0.75); border-radius: 16px;
+    padding: 20px 16px; text-align: center; color: #fff;
+  }
+  h1 { color: #f9e79f; font-size: 1.65rem; letter-spacing: 0.6px; text-shadow: 0 3px 8px rgba(0,0,0,0.5); }
+  .cinta {
+    display: inline-block; margin: 8px 0 16px; padding: 5px 14px; border-radius: 20px;
+    background: #1b4d3e; color: #f9e79f; border: 1.5px solid #d4af37;
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.6px;
+  }
+  .caja-qr {
+    background: #fdfaf5; border: 3px solid #d4af37; border-radius: 16px;
+    padding: 14px 12px 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  }
+  .qr-wrap { position: relative; display: inline-block; padding: 6px; border: 2px solid #1b4d3e; border-radius: 12px; background: #fff; }
+  .qr-wrap img { width: 220px; height: 220px; display: block; }
+  .sello {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 44px; height: 44px; border-radius: 10px; background: #8b0000;
+    border: 3px solid #d4af37; box-shadow: 0 0 0 4px #fff;
+    color: #f9e79f; font-weight: 900; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cta { color: #8b0000; font-size: 0.72rem; font-weight: 800; margin-top: 8px; letter-spacing: 0.4px; }
+  .url-pill {
+    margin-top: 14px; background: #fdfaf5; color: #1b4d3e;
+    border: 2px solid #d4af37; border-radius: 12px; padding: 8px 10px;
+    font-size: 0.85rem; font-weight: 800; word-break: break-all;
+  }
+  .wa { margin-top: 10px; color: #f9e79f; font-size: 0.82rem; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="marco-ext">
+    <div class="marco-int">
+      <h1>SABOR NAVIDEÑO</h1>
+      <div class="cinta">HALLACAS · TORTAS · BRAZOS GITANOS</div>
+      <div class="caja-qr">
+        <div class="qr-wrap">
+          <img id="qr-img" alt="Código QR oficial del catálogo">
+          <div class="sello">SN</div>
+        </div>
+        <div class="cta">ESCANEA PARA VER EL CATÁLOGO Y PEDIR</div>
+      </div>
+      <div class="url-pill" id="url-texto"></div>
+      <div class="wa">WA: +58 414-8775725 | +58 424-9691676</div>
+    </div>
+  </div>
+  <script>
+    var dominio = ["tiny", "url", ".com"].join("");
+    var alias = "sabor-navideno-hallacas";
+    var urlVisible = dominio + "/" + alias;
+    var urlCompleta = "https:" + "//" + urlVisible;
+    var servidorQr = ["api.", "qr", "server", ".com"].join("");
+    document.getElementById("url-texto").textContent = urlVisible;
+    document.getElementById("qr-img").src =
+      "https:" + "//" + servidorQr + "/v1/create-qr-code/?size=360x360&ecc=H&margin=6&color=1b4d3e&data=" +
+      encodeURIComponent(urlCompleta);
+  </script>
+</body>
+</html>
