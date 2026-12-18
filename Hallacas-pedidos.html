@@ -5,55 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sabor Navideño - Pedidos de Hallacas</title>
 <style>
-  :root {
-    --rojo: #8b0000;
-    --rojo-osc: #5c0000;
-    --verde: #1b4d3e;
-    --dorado: #d4af37;
-    --oro-claro: #f9e79f;
-    --wa: #25D366;
-  }
+  :root { --rojo: #8b0000; --rojo-osc: #5c0000; --verde: #1b4d3e; --dorado: #d4af37; --oro: #f9e79f; --wa: #25D366; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
   body { background: #fdfaf5; color: #222; padding-bottom: 80px; overflow-x: hidden; }
-
-  @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes destello { 0% { left: -100%; } 40% { left: 120%; } 100% { left: 120%; } }
   @keyframes salto { 0% { transform: scale(1); } 50% { transform: scale(1.28); color: var(--rojo); } 100% { transform: scale(1); } }
-  @keyframes flotar { 0% { transform: translateY(-10px) rotate(0deg); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: translateY(170px) rotate(360deg); opacity: 0; } }
+  @keyframes flotar { 0% { transform: translateY(-10px) rotate(0deg); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: translateY(165px) rotate(360deg); opacity: 0; } }
   @keyframes pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
   .pop { animation: salto 0.25s ease; }
-
-  header {
-    background: radial-gradient(circle at top, #b30000, var(--rojo-osc));
-    color: #fff;
-    text-align: center;
-    padding: 28px 15px 24px;
-    border-bottom: 5px solid var(--dorado);
-    position: relative;
-    overflow: hidden;
-  }
-  .chispa { position: absolute; top: -10px; color: var(--oro-claro); font-size: 14px; pointer-events: none; animation: flotar linear infinite; }
-  header h1 { color: var(--oro-claro); font-size: 1.85rem; margin-bottom: 6px; text-shadow: 0 2px 6px rgba(0,0,0,0.45); position: relative; z-index: 2; }
+  header { background: radial-gradient(circle at top, #b30000, var(--rojo-osc)); color: #fff; text-align: center; padding: 28px 15px 24px; border-bottom: 5px solid var(--dorado); position: relative; overflow: hidden; }
+  .chispa { position: absolute; top: -10px; color: var(--oro); font-size: 14px; pointer-events: none; animation: flotar linear infinite; }
+  header h1 { color: var(--oro); font-size: 1.85rem; margin-bottom: 6px; text-shadow: 0 2px 6px rgba(0,0,0,0.45); position: relative; z-index: 2; }
   header p { font-size: 1.05rem; opacity: 0.95; position: relative; z-index: 2; }
   .badge { display: inline-block; background: var(--verde); padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; margin-top: 10px; border: 1px solid var(--dorado); font-weight: bold; position: relative; z-index: 2; }
-
   .container { max-width: 820px; margin: 0 auto; padding: 0 15px; }
   h2 { text-align: center; color: var(--rojo); margin: 24px 0 15px; border-bottom: 2px solid var(--dorado); padding-bottom: 6px; font-size: 1.3rem; }
-
   .urgencia-box { background: #fff8e7; border: 2px solid var(--dorado); border-radius: 12px; padding: 14px; margin-top: 18px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.06); animation: aparecer 0.5s ease forwards; }
   .urgencia-titulo { color: var(--rojo); font-weight: bold; font-size: 0.95rem; margin-bottom: 8px; }
   .reloj { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
   .tiempo-item { background: var(--rojo); color: #fff; padding: 6px 10px; border-radius: 8px; min-width: 56px; border: 1px solid var(--dorado); }
-  .tiempo-item span { display: block; font-size: 1.25rem; font-weight: bold; color: var(--oro-claro); }
+  .tiempo-item span { display: block; font-size: 1.25rem; font-weight: bold; color: var(--oro); }
   .tiempo-item small { font-size: 0.7rem; text-transform: uppercase; opacity: 0.9; }
   .cupos-bar { background: #e6dec8; border-radius: 10px; height: 10px; overflow: hidden; max-width: 340px; margin: 6px auto; }
   .cupos-fill { background: linear-gradient(90deg, var(--verde), #2e7d32); width: 80%; height: 100%; }
   .cupos-texto { font-size: 0.82rem; color: var(--verde); font-weight: bold; }
-
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-  .card { background: #fff; border-radius: 12px; overflow: hidden; border: 2px solid var(--dorado); box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; position: relative; transition: transform 0.2s ease; animation: aparecer 0.6s ease forwards; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; border: 2px solid var(--dorado); box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; position: relative; animation: aparecer 0.6s ease forwards; }
   .card.destacado { border: 3px solid var(--dorado); background: linear-gradient(to bottom, #ffffff, #fffdf4); }
-  .etiqueta-top { position: absolute; top: 10px; right: 10px; background: var(--verde); color: var(--oro-claro); padding: 4px 12px; border-radius: 14px; font-size: 0.82rem; font-weight: bold; box-shadow: 0 2px 6px rgba(0,0,0,0.3); z-index: 2; animation: pulso 2.2s infinite; }
+  .etiqueta-top { position: absolute; top: 10px; right: 10px; background: var(--verde); color: var(--oro); padding: 4px 12px; border-radius: 14px; font-size: 0.82rem; font-weight: bold; box-shadow: 0 2px 6px rgba(0,0,0,0.3); z-index: 2; animation: pulso 2.2s infinite; }
   .img-wrap { position: relative; cursor: zoom-in; overflow: hidden; }
   .card img { width: 100%; height: 210px; object-fit: cover; background: #f3e9d2; border-bottom: 2px solid var(--dorado); display: block; }
   .zoom-hint { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; }
@@ -61,43 +41,34 @@
   .card h3 { color: var(--rojo); margin-bottom: 6px; font-size: 1.2rem; }
   .card p { font-size: 0.92rem; color: #555; margin-bottom: 12px; line-height: 1.4; }
   .precio { font-size: 1.55rem; font-weight: bold; color: var(--verde); margin-bottom: 12px; }
-
   .controles { display: flex; align-items: center; justify-content: space-between; background: #f2f2f2; padding: 8px 12px; border-radius: 8px; }
   .btn-group { display: flex; align-items: center; gap: 12px; }
   .btn-cant { background: var(--rojo); color: #fff; border: none; width: 38px; height: 38px; border-radius: 8px; font-size: 1.3rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .btn-cant:active { transform: scale(0.9); }
   .cant-num { font-size: 1.25rem; font-weight: bold; min-width: 26px; text-align: center; display: inline-block; }
-
-  .form-box { background: #fff; padding: 20px; border-radius: 12px; border-top: 5px solid var(--verde); box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: 25px; animation: aparecer 0.7s ease forwards; }
+  .form-box { background: #fff; padding: 20px; border-radius: 12px; border-top: 5px solid var(--verde); box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: 25px; }
   .field { margin-bottom: 14px; }
   .field label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.95rem; }
   .field input, .field textarea { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
-
   .total-box { background: #f9f5eb; border: 2px dashed var(--dorado); padding: 16px; border-radius: 10px; text-align: center; margin: 16px 0; }
   .ahorro-badge { display: none; background: #e8f5e9; color: #1b5e20; font-weight: bold; font-size: 0.85rem; padding: 4px 10px; border-radius: 12px; margin-bottom: 6px; }
   .total-precio { font-size: 1.75rem; font-weight: bold; color: var(--rojo); margin-top: 4px; display: inline-block; }
   .bcv-info { font-size: 0.9rem; color: #555; margin-top: 6px; font-weight: 500; }
-
   .wa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @media (max-width: 550px) { .wa-grid { grid-template-columns: 1fr; } }
   .btn-wa { background: var(--wa); color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; width: 100%; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.35); position: relative; overflow: hidden; }
   .btn-wa::after { content: ""; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); transform: skewX(-20deg); animation: destello 3.2s infinite; }
-
   .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.88); align-items: center; justify-content: center; padding: 15px; }
   .modal img { max-width: 100%; max-height: 85vh; border-radius: 10px; border: 3px solid var(--dorado); }
   .modal-close { position: absolute; top: 18px; right: 22px; color: #fff; font-size: 2.2rem; font-weight: bold; cursor: pointer; }
-
   .float-wa { position: fixed; bottom: 16px; right: 16px; background: var(--verde); color: #fff; border: 2px solid var(--dorado); padding: 10px 16px; border-radius: 30px; font-size: 0.9rem; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3); cursor: pointer; z-index: 90; animation: pulso 2.5s infinite; }
 </style>
 </head>
 <body>
-
 <header id="top-header">
   <h1>🎄 ¡SABOR NAVIDEÑO! 🎄</h1>
   <p>Ricas Hallacas Caseras por Encargo</p>
   <div class="badge">✨ 100% Tradicionales • Trabajamos por Pedidos</div>
 </header>
-
 <div class="container">
   <div class="urgencia-box">
     <div class="urgencia-titulo" id="titulo-reloj">⏳ Cierre de encargos navideños en:</div>
@@ -143,3 +114,239 @@
         <img id="prod-individual" alt="Hallaca Tradicional">
         <span class="zoom-hint">🔍 Ver</span>
       </div>
+      <div class="card-body">
+        <div>
+          <h3>🫔 Hallaca Tradicional (Unidad)</h3>
+          <p>Masa suavita onotada, guiso bien resuelto, aceitunas, pasas, huevo, papa, cebolla y pimentón.</p>
+        </div>
+        <div>
+          <div class="precio">$4 <small style="font-size:0.85rem;color:#666">c/u</small></div>
+          <div class="controles">
+            <span>Cantidad:</span>
+            <div class="btn-group">
+              <button type="button" class="btn-cant" onclick="cambiar('unidad', -1)">-</button>
+              <span class="cant-num" id="cant-unidad">0</span>
+              <button type="button" class="btn-cant" onclick="cambiar('unidad', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card destacado">
+      <div class="etiqueta-top">¡Ahorras $4!</div>
+      <div class="img-wrap" onclick="verFoto(this)">
+        <img id="prod-combo" alt="Combo Familiar">
+        <span class="zoom-hint">🔍 Ver</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>🎁 Combo Familiar (12x11)</h3>
+          <p><strong>Lleva 12 Hallacas y Paga 11.</strong> Ideal para compartir en familia estas fiestas.</p>
+        </div>
+        <div>
+          <div class="precio">$44 <small style="font-size:0.85rem;color:#666">(Antes $48)</small></div>
+          <div class="controles">
+            <span>Combos:</span>
+            <div class="btn-group">
+              <button type="button" class="btn-cant" onclick="cambiar('combo', -1)">-</button>
+              <span class="cant-num" id="cant-combo">0</span>
+              <button type="button" class="btn-cant" onclick="cambiar('combo', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-box">
+    <h2 style="margin-top:0">Datos para tu Encargo</h2>
+    <div class="field">
+      <label for="nombre">Tu Nombre:</label>
+      <input type="text" id="nombre" placeholder="Ej. María González">
+    </div>
+    <div class="field">
+      <label for="direccion">Dirección / Zona de Entrega:</label>
+      <input type="text" id="direccion" placeholder="Escribe tu ciudad, sector o dirección exacta...">
+    </div>
+    <div class="field">
+      <label for="fecha">Fecha y hora deseada:</label>
+      <input type="text" id="fecha" placeholder="Ej. 24 de diciembre en la tarde">
+    </div>
+    <div class="field">
+      <label for="notas">Notas adicionales (opcional):</label>
+      <textarea id="notas" rows="2" placeholder="Alguna indicación especial para tu pedido..."></textarea>
+    </div>
+
+    <div class="total-box">
+      <div class="ahorro-badge" id="ahorro-msg">🎉 ¡Estás ahorrando $4!</div>
+      <div id="detalle">No has seleccionado productos aún</div>
+      <div class="total-precio" id="total">Total: $0</div>
+      <div class="bcv-info" id="bcv-texto">💵 Pago en divisas o Pago Móvil a tasa BCV del día</div>
+    </div>
+
+    <div class="wa-grid">
+      <button type="button" class="btn-wa" onclick="pedir('584148775725')">📲 Pedir al +58 414-8775725</button>
+      <button type="button" class="btn-wa" onclick="pedir('584249691676')">📲 Pedir al +58 424-9691676</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-foto" onclick="this.style.display='none'">
+  <span class="modal-close">&times;</span>
+  <img id="modal-img" alt="Vista ampliada">
+</div>
+
+<button type="button" class="float-wa" onclick="consultaRapida()">💬 ¿Dudas? Escríbenos</button>
+<script>
+  (function() {
+    var header = document.getElementById("top-header");
+    var simbolos = ["✦", "❄", "✨", "•"];
+    for (var i = 0; i < 14; i++) {
+      var span = document.createElement("span");
+      span.className = "chispa";
+      span.innerText = simbolos[i % simbolos.length];
+      span.style.left = (Math.random() * 95) + "%";
+      span.style.animationDuration = (3 + Math.random() * 3) + "s";
+      span.style.animationDelay = (Math.random() * 3) + "s";
+      header.appendChild(span);
+    }
+  })();
+
+  function wikiImg(archivo) {
+    var dom = "commons." + "wikimedia" + ".org";
+    return "https://" + dom + "/wiki/Special:FilePath/" + archivo + "?width=600";
+  }
+  document.getElementById("foto-ingredientes").src = wikiImg("Hallaca_ingredients.jpg");
+  document.getElementById("foto-armado").src = wikiImg("Hallaca_navidad_(cropped).jpg");
+  document.getElementById("foto-listas").src = wikiImg("Foto_de_hallacas.jpg");
+  document.getElementById("prod-individual").src = wikiImg("Hallaca_navidad_(cropped).jpg");
+  document.getElementById("prod-combo").src = wikiImg("Hallacas_con_pan_de_jamon,_plato_Venezuelano.jpg");
+
+  function verFoto(contenedor) {
+    document.getElementById("modal-img").src = contenedor.querySelector("img").src;
+    document.getElementById("modal-foto").style.display = "flex";
+  }
+
+  function actualizarReloj() {
+    var ahora = new Date();
+    var anio = ahora.getFullYear();
+    var meta = new Date(anio, 11, 24, 23, 59, 59);
+    if (ahora > meta) {
+      meta = new Date(anio, 11, 31, 23, 59, 59);
+      document.getElementById("titulo-reloj").innerText = "⏳ Cierre de encargos para Año Nuevo en:";
+    }
+    var diff = Math.max(0, meta - ahora);
+    var d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    var h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    var m = Math.floor((diff / 1000 / 60) % 60);
+    var s = Math.floor((diff / 1000) % 60);
+    document.getElementById("dias").innerText = d < 10 ? "0" + d : d;
+    document.getElementById("horas").innerText = h < 10 ? "0" + h : h;
+    document.getElementById("minutos").innerText = m < 10 ? "0" + m : m;
+    document.getElementById("segundos").innerText = s < 10 ? "0" + s : s;
+  }
+  setInterval(actualizarReloj, 1000);
+  actualizarReloj();
+
+  var tasaBCV = null;
+  var domBcv = "ve." + "dolarapi" + ".com";
+  fetch("https://" + domBcv + "/v1/dolares/oficial")
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data && data.promedio) {
+        tasaBCV = parseFloat(data.promedio);
+        actualizarTotales(false);
+      }
+    })
+    .catch(function() { tasaBCV = null; });
+
+  var cant = { unidad: 0, combo: 0 };
+
+  function animarElemento(el) {
+    el.classList.remove("pop");
+    void el.offsetWidth;
+    el.classList.add("pop");
+  }
+
+  function cambiar(tipo, d) {
+    cant[tipo] = Math.max(0, cant[tipo] + d);
+    var numEl = document.getElementById("cant-" + tipo);
+    numEl.innerText = cant[tipo];
+    animarElemento(numEl);
+    actualizarTotales(true);
+  }
+
+  function actualizarTotales(animar) {
+    var tot = (cant.unidad * 4) + (cant.combo * 44);
+    var hallacas = cant.unidad + (cant.combo * 12);
+    var ahorro = cant.combo * 4;
+
+    var badgeAhorro = document.getElementById("ahorro-msg");
+    if (ahorro > 0) {
+      badgeAhorro.style.display = "inline-block";
+      badgeAhorro.innerText = "🎉 ¡Estás ahorrando $" + ahorro + " con tu Combo Familiar!";
+    } else {
+      badgeAhorro.style.display = "none";
+    }
+
+    document.getElementById("detalle").innerText = hallacas > 0
+      ? "Total: " + hallacas + " hallacas seleccionadas"
+      : "No has seleccionado productos aún";
+
+    var totalEl = document.getElementById("total");
+    totalEl.innerText = "Total: $" + tot;
+    if (animar) animarElemento(totalEl);
+
+    var bcvEl = document.getElementById("bcv-texto");
+    if (tasaBCV && tot > 0) {
+      var montoBs = (tot * tasaBCV).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      bcvEl.innerText = "🇻🇪 Ref. BCV hoy (" + tasaBCV.toFixed(2) + " Bs/$): Bs. " + montoBs;
+    } else if (tasaBCV) {
+      bcvEl.innerText = "🇻🇪 Tasa BCV referencial hoy: " + tasaBCV.toFixed(2) + " Bs/$";
+    } else {
+      bcvEl.innerText = "💵 Pago en divisas o Pago Móvil a tasa BCV del día";
+    }
+  }
+
+  function abrirWhatsApp(tel, texto) {
+    var domWa = "api." + "whatsapp" + ".com";
+    window.location.href = "https://" + domWa + "/send?phone=" + tel + "&text=" + encodeURIComponent(texto);
+  }
+
+  function pedir(tel) {
+    var tot = (cant.unidad * 4) + (cant.combo * 44);
+    if (tot === 0) {
+      alert("Por favor, selecciona al menos una hallaca o combo antes de enviar tu pedido.");
+      return;
+    }
+    var nom = document.getElementById("nombre").value.trim() || "No indicado";
+    var dir = document.getElementById("direccion").value.trim() || "Por coordinar";
+    var fecha = document.getElementById("fecha").value.trim() || "Por coordinar";
+    var notas = document.getElementById("notas").value.trim() || "Ninguna";
+    var hallacas = cant.unidad + (cant.combo * 12);
+
+    var msg = "🎄 *NUEVO PEDIDO DE HALLACAS* 🎄\n\n";
+    msg += "👤 *Cliente:* " + nom + "\n";
+    msg += "📍 *Dirección/Zona:* " + dir + "\n";
+    msg += "📅 *Fecha:* " + fecha + "\n\n";
+    msg += "🛒 *Detalle del pedido:*\n";
+    if (cant.unidad > 0) msg += "• " + cant.unidad + "x Hallaca Individual ($" + (cant.unidad * 4) + ")\n";
+    if (cant.combo > 0) msg += "• " + cant.combo + "x Combo Familiar 12x11 ($" + (cant.combo * 44) + ")\n";
+    msg += "\n📦 *Total hallacas:* " + hallacas + " unidades\n";
+    msg += "💰 *Total a pagar:* $" + tot + "\n";
+    if (tasaBCV) {
+      var montoBs = (tot * tasaBCV).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      msg += "🇻🇪 *Ref. BCV:* Bs. " + montoBs + "\n";
+    }
+    msg += "📝 *Notas:* " + notas;
+
+    abrirWhatsApp(tel, msg);
+  }
+
+  function consultaRapida() {
+    abrirWhatsApp("584148775725", "¡Hola! 🎄 Vengo de la página de Hallacas y tengo una consulta antes de hacer mi pedido.");
+  }
+</script>
+</body>
+</html>
