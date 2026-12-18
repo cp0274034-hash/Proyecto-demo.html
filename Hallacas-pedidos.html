@@ -179,6 +179,155 @@
       </div>
     </div>
   </div>
+  <h2>🎂 Repostería y Mesa Navideña</h2>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;">
+    <button type="button" class="btn-copy" onclick="filtrarDulces('todos')">Todos (7)</button>
+    <button type="button" class="btn-copy" onclick="filtrarDulces('torta')">Tortas (4)</button>
+    <button type="button" class="btn-copy" onclick="filtrarDulces('brazo')">Brazos gitanos (2)</button>
+  </div>
+
+  <div class="grid" id="grid-dulces">
+    <div class="card destacado dulce-item" data-cat="combo" style="grid-column: 1 / -1;">
+      <div class="etiqueta-top">Mesa completa</div>
+      <div class="img-wrap" onclick="verFoto(this)">
+        <img src="combo.png" loading="lazy" alt="Mesa navideña con hallacas, tortas negras y brazos gitanos" style="height:240px;">
+        <span class="zoom-hint">🔍 Ampliar</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>🎁 Mesa Navideña Completa por Encargo</h3>
+          <p>Combina hallacas tradicionales, tortas negras glaseadas y brazos gitanos de chocolate para tus cenas o regalos.</p>
+        </div>
+        <div>
+          <div class="precio" style="font-size:1.15rem;">💬 Precio por consultar</div>
+          <div class="wa-grid">
+            <button type="button" class="btn-wa" onclick="consultarDulce('584148775725','Mesa Navideña Completa')">📲 Consultar 414-8775725</button>
+            <button type="button" class="btn-wa" onclick="consultarDulce('584249691676','Mesa Navideña Completa')">📲 Consultar 424-9691676</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card dulce-item" data-cat="torta">
+      <div class="img-wrap" onclick="verFoto(this)">
+        <img src="torta.png" loading="lazy" alt="Torta negra navideña glaseada con nueces y almendras">
+        <span class="zoom-hint">🔍 Ampliar</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>🎂 Torta Negra Navideña</h3>
+          <p>Glaseado blanco tradicional decorado con nueces, almendras fileteadas y detalles festivos.</p>
+        </div>
+        <div>
+          <div class="precio" style="font-size:1.1rem;">💬 Precio por consultar</div>
+          <div class="wa-grid">
+            <button type="button" class="btn-wa" onclick="consultarDulce('584148775725','Torta Negra Navideña')">📲 414-8775725</button>
+            <button type="button" class="btn-wa" onclick="consultarDulce('584249691676','Torta Negra Navideña')">📲 424-9691676</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card dulce-item" data-cat="torta">
+      <div class="img-wrap" onclick="verFoto(this)">
+        <img src="torta1.png" loading="lazy" alt="Torta corona marmoleada con cinta roja dorada">
+        <span class="zoom-hint">🔍 Ampliar</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>🎀 Corona Marmoleada Navideña</h3>
+          <p>Ponqué marmoleado en forma de corona con crema verde, perlas doradas y lazo rojo festivo.</p>
+        </div>
+        <div>
+          <div class="precio" style="font-size:1.1rem;">💬 Precio por consultar</div>
+          <div class="wa-grid">
+            <button type="button" class="btn-wa" onclick="consultarDulce('584148775725','Corona Marmoleada Navideña')">📲 414-8775725</button>
+            <button type="button" class="btn-wa" onclick="consultarDulce('584249691676','Corona Marmoleada Navideña')">📲 424-9691676</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card dulce-item" data-cat="torta">
+      <div class="img-wrap" onclick="verFoto(this)">
+        <img src="torta2.png" loading="lazy" alt="Torta decorada blanca y roja HO HO HO">
+        <span class="zoom-hint">🔍 Ampliar</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>🎅 Torta Decorada «HO! HO! HO!»</h3>
+          <p>Decoración navideña en rojo, blanco y verde ideal para mesas familiares o celebraciones.</p>
+        </div>
+        <div>
+          <div class="precio" style="font-size:1.1rem;">💬 Precio por consultar</div>
+          <div class="wa-grid">
+            <button type="button" class="btn-wa" onclick="consultarDulce('584148775725','Torta Decorada HO HO HO')">📲 414-8775725</button>
+            <button type="button" class="btn-wa" onclick="consultarDulce('584249691676','Torta Decorada HO HO HO')">📲 424-9691676</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card dulce-item" data-cat="torta">
+      <div class="img-wrap" onclick="verFoto(this)">
+        <img src="torta3.png" loading="lazy" alt="Torta corona con lazo rojo y patas de Santa">
+        <span class="zoom-hint">🔍 Ampliar</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>🎄 Corona Navideña de Santa</h3>
+          <p>Corona decorada con crema verde, bastones, grageas doradas, lazo rojo y figura de Santa.</p>
+        </div>
+        <div>
+          <div class="precio" style="font-size:1.1rem;">💬 Precio por consultar</div>
+          <div class="wa-grid">
+            <button type="button" class="btn-wa" onclick="consultarDulce('584148775725','Corona Navideña de Santa')">📲 414-8775725</button>
+            <button type="button" class="btn-wa" onclick="consultarDulce('584249691676','Corona Navideña de Santa')">📲 424-9691676</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card dulce-item" data-cat="brazo">
+      <div class="img-wrap" onclick="verFoto(this)">
+        <img src="brazogitano.png" loading="lazy" alt="Brazos gitanos de chocolate envueltos para regalo">
+        <span class="zoom-hint">🔍 Ampliar</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>🍫 Brazo Gitano de Chocolate (Regalo)</h3>
+          <p>Cubierto con chocolate y trozos de frutos secos, empacado listo para obsequiar en Navidad.</p>
+        </div>
+        <div>
+          <div class="precio" style="font-size:1.1rem;">💬 Precio por consultar</div>
+          <div class="wa-grid">
+            <button type="button" class="btn-wa" onclick="consultarDulce('584148775725','Brazo Gitano de Chocolate (Regalo)')">📲 414-8775725</button>
+            <button type="button" class="btn-wa" onclick="consultarDulce('584249691676','Brazo Gitano de Chocolate (Regalo)')">📲 424-9691676</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card dulce-item" data-cat="brazo">
+      <div class="img-wrap" onclick="verFoto(this)">
+        <img src="brazogitano1.png" loading="lazy" alt="Brazos gitanos de chocolate con almendras fileteadas">
+        <span class="zoom-hint">🔍 Ampliar</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>🎁 Brazo Gitano Especial con Almendras</h3>
+          <p>Bañado en chocolate con almendras fileteadas y envoltura artesanal navideña con lazo.</p>
+        </div>
+        <div>
+          <div class="precio" style="font-size:1.1rem;">💬 Precio por consultar</div>
+          <div class="wa-grid">
+            <button type="button" class="btn-wa" onclick="consultarDulce('584148775725','Brazo Gitano Especial con Almendras')">📲 414-8775725</button>
+            <button type="button" class="btn-wa" onclick="consultarDulce('584249691676','Brazo Gitano Especial con Almendras')">📲 424-9691676</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="form-box" id="seccion-form">
     <h2 style="margin-top:0">Datos para tu Encargo</h2>
@@ -452,6 +601,19 @@
     idxAviso = (idxAviso + 1) % avisos.length;
     setTimeout(function() { toast.classList.remove("visible"); }, 4500);
   }, 16000);
+    function filtrarDulces(cat) {
+    var items = document.querySelectorAll(".dulce-item");
+    for (var i = 0; i < items.length; i++) {
+      var tipo = items[i].getAttribute("data-cat");
+      items[i].style.display = (cat === "todos" || tipo === cat) ? "flex" : "none";
+    }
+  }
+
+  function consultarDulce(tel, producto) {
+    var texto = "¡Hola! 🎄 Vengo del catálogo y quiero consultar precio y disponibilidad de: *" + producto + "*.";
+    abrirWhatsApp(tel, texto);
+  }
+
 </script>
 </body>
 </html>
