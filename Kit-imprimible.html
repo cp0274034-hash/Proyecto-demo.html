@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit de Operaciones y Entrega - Sabor Navideño</title>
+<style>
+  @page { size: letter portrait; margin: 10mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: #f2ece1; color: #222; }
+  .barra-print {
+    background: #5c0000; color: #f9e79f; text-align: center; padding: 12px;
+    border-bottom: 3px solid #d4af37;
+  }
+  .barra-print button {
+    background: #1b4d3e; color: #f9e79f; border: 1.5px solid #d4af37;
+    padding: 8px 18px; border-radius: 20px; font-weight: 700; font-size: 0.95rem;
+    cursor: pointer; margin-left: 10px;
+  }
+  .hoja {
+    width: 196mm; min-height: 256mm; margin: 10px auto; background: #fff;
+    padding: 6mm; border: 1px solid #ccc; page-break-after: always; break-after: page;
+  }
+  .hoja:last-child { page-break-after: auto; break-after: auto; }
+  .titulo-hoja {
+    text-align: center; color: #8b0000; font-size: 13px; font-weight: 800;
+    border-bottom: 2px solid #d4af37; padding-bottom: 4px; margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .grid-comandas { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .comanda {
+    border: 1.8px dashed #8b0000; border-radius: 8px; padding: 8px; font-size: 10.5px;
+    background: #fffdf9;
+  }
+  .comanda-head {
+    background: #8b0000; color: #f9e79f; padding: 5px 8px; border-radius: 5px;
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+    font-weight: 700; font-size: 10.5px;
+  }
+  .linea { border-bottom: 1px solid #bbb; padding: 3px 0; margin-bottom: 3px; }
+  .comanda table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 9.8px; }
+  .comanda th, .comanda td { border: 1px solid #d4af37; padding: 3px 4px; text-align: left; }
+  .comanda th { background: #f9f1db; color: #5c0000; }
+  .pie-mini { font-size: 8.8px; color: #1b4d3e; font-weight: 700; text-align: center; margin-top: 4px; line-height: 1.35; }
+  .grid-etiquetas { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .etiqueta {
+    border: 2.5px dashed #d4af37; border-radius: 12px; padding: 10px;
+    background: #fff8eb; text-align: center; min-height: 75mm;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .etiqueta-top {
+    background: #8b0000; color: #f9e79f; border: 1.5px solid #d4af37;
+    border-radius: 8px; padding: 4px; font-weight: 800; font-size: 11px;
+  }
+  .etiqueta-cuerpo { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  .etiqueta-campos { flex: 1; text-align: left; }
+  .campo-regalo { font-size: 10.5px; border-bottom: 1px solid #999; padding: 7px 0 3px; }
+  .qr-img {
+    width: 24mm; height: 24mm; border: 1.5px solid #d4af37; border-radius: 6px;
+    background: #fff; padding: 1mm; display: block;
+  }
+  .saludo { font-size: 9.8px; color: #1b4d3e; font-weight: 700; }
+  .etiqueta-pie { font-size: 8.6px; color: #333; line-height: 1.35; }
+  .guia {
+    border: 2px solid #1b4d3e; border-radius: 10px; padding: 12px 14px;
+    margin-bottom: 8mm; background: #fffdf8; min-height: 114mm;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .guia h3 {
+    background: #1b4d3e; color: #f9e79f; padding: 6px 10px; border-radius: 6px;
+    font-size: 12.5px; text-align: center; border: 1px solid #d4af37; margin-bottom: 8px;
+  }
+  .guia-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 10.8px; line-height: 1.45; }
+  .guia h4 { color: #8b0000; margin-bottom: 4px; font-size: 11.2px; }
+  .guia ul { padding-left: 16px; }
+  .guia li { margin-bottom: 4px; }
+  .guia-pie {
+    border-top: 1.5px dashed #d4af37; padding-top: 5px; text-align: center;
+    font-size: 9.5px; color: #5c0000; font-weight: 700;
+  }
+  @media print {
+    body { background: #fff; }
+    .barra-print { display: none; }
+    .hoja { margin: 0; border: none; width: auto; min-height: auto; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="barra-print">
+  <span>Tamaño Carta vertical · 3 hojas listas con QR</span>
+  <button type="button" onclick="window.print()">🖨️ Guardar como PDF / Imprimir</button>
+</div>
+
+<section class="hoja">
+  <div class="titulo-hoja">Hoja 1 · Talonario de Comandas de Encargo — Sabor Navideño</div>
+  <div class="grid-comandas" id="contenedor-comandas"></div>
+</section>
+
+<section class="hoja">
+  <div class="titulo-hoja">Hoja 2 · Etiquetas Recortables de Regalo con QR</div>
+  <div class="grid-etiquetas" id="contenedor-etiquetas"></div>
+</section>
+
+<section class="hoja">
+  <div class="titulo-hoja">Hoja 3 · Guía de Conservación y Recalentado (2 tarjetas media carta)</div>
+  <div id="contenedor-guias"></div>
+</section>
+
+<script>
+  var hostCorto = "tiny" + "url" + ".com";
+  var rutaCorta = "sabor-navideno-hallacas";
+  var textoVisible = hostCorto + "/" + rutaCorta;
+  var urlCatalogo = "https://" + textoVisible;
+
+  var hostQr = "api." + "qr" + "server" + ".com";
+  var urlQr = "https://" + hostQr + "/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(urlCatalogo);
+
+  var comandasHtml = "";
+  for (var i = 1; i <= 4; i++) {
+    var num = "00" + i;
+    comandasHtml +=
+      '<div class="comanda">' +
+        '<div class="comanda-head"><span>SABOR NAVIDEÑO</span><span>Pedido #' + num + '</span></div>' +
+        '<div class="linea"><strong>Cliente:</strong></div>' +
+        '<div class="linea"><strong>Teléfono:</strong></div>' +
+        '<div class="linea"><strong>Dirección:</strong></div>' +
+        '<div class="linea"><strong>Entrega (fecha / hora):</strong></div>' +
+        '<table>' +
+          '<tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subt.</th></tr>' +
+          '<tr><td>Hallaca Tradicional</td><td></td><td>$4,00</td><td></td></tr>' +
+          '<tr><td>Combo Familiar (12x11)</td><td></td><td>$44,00</td><td></td></tr>' +
+          '<tr><td>Torta / Corona Navideña</td><td></td><td>Cons.</td><td></td></tr>' +
+          '<tr><td>Brazo Gitano Chocolate</td><td></td><td>Cons.</td><td></td></tr>' +
+        '</table>' +
+        '<div class="linea"><strong>Total $:</strong> &nbsp;&nbsp; <strong>Tasa BCV:</strong> &nbsp;&nbsp; <strong>Ref. Bs.:</strong></div>' +
+        '<div class="linea"><strong>Abono:</strong> &nbsp;&nbsp;&nbsp;&nbsp; <strong>Saldo pendiente:</strong></div>' +
+        '<div class="linea"><strong>Pago:</strong> ☐ Divisas ☐ Pago Móvil &nbsp; ☐ Entregado</div>' +
+        '<div class="pie-mini">WA: +58 414-8775725 | +58 424-9691676<br>' + textoVisible + '</div>' +
+      '</div>';
+  }
+  document.getElementById("contenedor-comandas").innerHTML = comandasHtml;
+
+  var etiquetasHtml = "";
+  for (var j = 1; j <= 6; j++) {
+    etiquetasHtml +=
+      '<div class="etiqueta">' +
+        '<div class="etiqueta-top">🎄 ¡FELIZ NAVIDAD! · SABOR NAVIDEÑO 🎄</div>' +
+        '<div class="etiqueta-cuerpo">' +
+          '<div class="etiqueta-campos">' +
+            '<div class="campo-regalo"><strong>Para:</strong></div>' +
+            '<div class="campo-regalo"><strong>De:</strong></div>' +
+          '</div>' +
+          '<img class="qr-img" src="' + urlQr + '" alt="Código QR del catálogo">' +
+        '</div>' +
+        '<div class="saludo">Hecho en casa con tradición y cariño</div>' +
+        '<div class="etiqueta-pie">Pedidos: +58 414-8775725 | +58 424-9691676<br>' + textoVisible + '</div>' +
+      '</div>';
+  }
+  document.getElementById("contenedor-etiquetas").innerHTML = etiquetasHtml;
+
+  var guiaTarjeta =
+    '<div class="guia">' +
+      '<h3>✨ Guía de Cuidado y Recalentado — Sabor Navideño ✨</h3>' +
+      '<div class="guia-cols">' +
+        '<div>' +
+          '<h4>🫔 Hallacas Tradicionales</h4>' +
+          '<ul>' +
+            '<li><strong>Nevera:</strong> bien envueltas hasta 4 días.</li>' +
+            '<li><strong>Congelador:</strong> en bolsa cerrada hasta 3 semanas.</li>' +
+            '<li><strong>Agua caliente:</strong> sumérgelas amarradas 15 a 20 min (25 a 30 min si estaban congeladas).</li>' +
+            '<li><strong>Vapor / microondas:</strong> al vapor 15 min; en microondas envuelta en servilleta húmeda de 2 a 3 min.</li>' +
+          '</ul>' +
+        '</div>' +
+        '<div>' +
+          '<h4>🎂 Tortas y Brazos Gitanos</h4>' +
+          '<ul>' +
+            '<li><strong>Torta negra glaseada:</strong> en envase cerrado en lugar fresco; dura varios días manteniendo la humedad.</li>' +
+            '<li><strong>Tortas con crema y coronas:</strong> refrigeradas y tapadas para proteger el decorado.</li>' +
+            '<li><strong>Brazo gitano de chocolate:</strong> en nevera y sacarlo 15 min antes de cortar para suavizar la cubierta.</li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>' +
+      '<div class="guia-pie">Encargos: +58 414-8775725 | +58 424-9691676 · ' + textoVisible + '</div>' +
+    '</div>';
+  document.getElementById("contenedor-guias").innerHTML = guiaTarjeta + guiaTarjeta;
+</script>
+</body>
+</html>
