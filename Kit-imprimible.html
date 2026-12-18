@@ -118,10 +118,9 @@
 
   var comandasHtml = "";
   for (var i = 1; i <= 4; i++) {
-    var num = "00" + i;
     comandasHtml +=
       '<div class="comanda">' +
-        '<div class="comanda-head"><span>SABOR NAVIDEÑO</span><span>Pedido #' + num + '</span></div>' +
+        '<div class="comanda-head"><span>SABOR NAVIDEÑO</span><span>Pedido #______</span></div>' +
         '<div class="linea"><strong>Cliente:</strong></div>' +
         '<div class="linea"><strong>Teléfono:</strong></div>' +
         '<div class="linea"><strong>Dirección:</strong></div>' +
@@ -149,7 +148,7 @@
         '<div class="etiqueta-cuerpo">' +
           '<div class="etiqueta-campos">' +
             '<div class="campo-regalo"><strong>Para:</strong></div>' +
-            '<div class="campo-regalo"><strong>De:</strong></div>' +
+            '<div class="campo-regalo"><strong>De:</strong> Sabor Navideño</div>' +
           '</div>' +
           '<img class="qr-img" src="' + urlQr + '" alt="Código QR del catálogo">' +
         '</div>' +
