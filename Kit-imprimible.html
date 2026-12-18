@@ -3,186 +3,425 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kit de Operaciones y Entrega - Sabor Navideño</title>
+<title>Kit Imprimible Navideño - Sabor Navideño</title>
 <style>
-  @page { size: letter portrait; margin: 10mm; }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-  body { background: #f2ece1; color: #222; }
-  .barra-print {
-    background: #5c0000; color: #f9e79f; text-align: center; padding: 12px;
-    border-bottom: 3px solid #d4af37;
+  :root {
+    --rojo: #8B111E;
+    --rojo-vivo: #B91C2C;
+    --verde: #0E3B2B;
+    --verde-claro: #185A42;
+    --dorado: #D4AF37;
+    --dorado-claro: #F6E29C;
+    --crema: #FFF9EE;
   }
-  .barra-print button {
-    background: #1b4d3e; color: #f9e79f; border: 1.5px solid #d4af37;
-    padding: 8px 18px; border-radius: 20px; font-weight: 700; font-size: 0.95rem;
-    cursor: pointer; margin-left: 10px;
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
   }
+
+  @page {
+    size: letter portrait;
+    margin: 0.35in;
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #1B1B1B;
+    color: #231815;
+    padding: 16px;
+  }
+
+  .barra-ayuda {
+    max-width: 7.8in;
+    margin: 0 auto 14px;
+    background: #0E3B2B;
+    color: #FFF9EE;
+    border: 2px solid #D4AF37;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+  }
+
+  .barra-ayuda button {
+    background: linear-gradient(135deg, #F6E29C, #D4AF37);
+    color: #1A1205;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
   .hoja {
-    width: 196mm; min-height: 256mm; margin: 10px auto; background: #fff;
-    padding: 6mm; border: 1px solid #ccc; page-break-after: always; break-after: page;
+    width: 7.8in;
+    min-height: 10.2in;
+    margin: 0 auto 18px;
+    background: #FFFFFF;
+    padding: 0.12in;
+    page-break-after: always;
+    break-after: page;
   }
-  .hoja:last-child { page-break-after: auto; break-after: auto; }
-  .titulo-hoja {
-    text-align: center; color: #8b0000; font-size: 13px; font-weight: 800;
-    border-bottom: 2px solid #d4af37; padding-bottom: 4px; margin-bottom: 8px;
-    text-transform: uppercase; letter-spacing: 0.5px;
+
+  .hoja:last-child {
+    page-break-after: auto;
+    break-after: auto;
   }
-  .grid-comandas { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
-  .comanda {
-    border: 1.8px dashed #8b0000; border-radius: 8px; padding: 8px; font-size: 10.5px;
-    background: #fffdf9;
+
+  /* HOJA 1: 6 ETIQUETAS QR */
+  .grid-etiquetas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 3.22in);
+    gap: 0.16in;
   }
-  .comanda-head {
-    background: #8b0000; color: #f9e79f; padding: 5px 8px; border-radius: 5px;
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
-    font-weight: 700; font-size: 10.5px;
-  }
-  .linea { border-bottom: 1px solid #bbb; padding: 3px 0; margin-bottom: 3px; }
-  .comanda table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 9.8px; }
-  .comanda th, .comanda td { border: 1px solid #d4af37; padding: 3px 4px; text-align: left; }
-  .comanda th { background: #f9f1db; color: #5c0000; }
-  .pie-mini { font-size: 8.8px; color: #1b4d3e; font-weight: 700; text-align: center; margin-top: 4px; line-height: 1.35; }
-  .grid-etiquetas { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+
   .etiqueta {
-    border: 2.5px dashed #d4af37; border-radius: 12px; padding: 10px;
-    background: #fff8eb; text-align: center; min-height: 75mm;
-    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative;
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(246, 226, 156, 0.22) 0%, transparent 26%),
+      radial-gradient(circle at 88% 85%, rgba(212, 175, 55, 0.22) 0%, transparent 28%),
+      linear-gradient(145deg, var(--rojo) 0%, #5B0912 58%, var(--verde) 100%);
+    border: 3px solid var(--dorado);
+    box-shadow: inset 0 0 0 2px rgba(246, 226, 156, 0.55);
+    padding: 11px 13px;
+    color: var(--crema);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
   }
+
+  .etiqueta::before {
+    content: "❄  ✦  ❄";
+    position: absolute;
+    top: 6px;
+    right: 12px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--dorado-claro);
+    opacity: 0.85;
+  }
+
   .etiqueta-top {
-    background: #8b0000; color: #f9e79f; border: 1.5px solid #d4af37;
-    border-radius: 8px; padding: 4px; font-weight: 800; font-size: 11px;
+    border-bottom: 1.5px solid rgba(246, 226, 156, 0.5);
+    padding-bottom: 5px;
   }
-  .etiqueta-cuerpo { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
-  .etiqueta-campos { flex: 1; text-align: left; }
-  .campo-regalo { font-size: 10.5px; border-bottom: 1px solid #999; padding: 7px 0 3px; }
-  .qr-img {
-    width: 24mm; height: 24mm; border: 1.5px solid #d4af37; border-radius: 6px;
-    background: #fff; padding: 1mm; display: block;
+
+  .sello {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--dorado-claro), var(--dorado));
+    color: #2B070B;
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 2px;
   }
-  .saludo { font-size: 9.8px; color: #1b4d3e; font-weight: 700; }
-  .etiqueta-pie { font-size: 8.6px; color: #333; line-height: 1.35; }
+
+  .marca {
+    font-size: 20px;
+    line-height: 1.05;
+    color: #FFFFFF;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  }
+
+  .frase {
+    font-style: italic;
+    font-size: 10.2px;
+    line-height: 1.25;
+    color: var(--dorado-claro);
+    margin-top: 3px;
+  }
+
+  .etiqueta-centro {
+    display: grid;
+    grid-template-columns: 1fr 1.08in;
+    gap: 10px;
+    align-items: center;
+    margin: 4px 0;
+  }
+
+  .campos {
+    background: rgba(255, 249, 238, 0.96);
+    color: #261411;
+    border: 1.8px solid var(--dorado);
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-family: Arial, sans-serif;
+  }
+
+  .campo {
+    margin-bottom: 7px;
+  }
+
+  .campo:last-child {
+    margin-bottom: 0;
+  }
+
+  .campo label {
+    display: block;
+    font-size: 8.8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--rojo);
+    letter-spacing: 0.7px;
+    margin-bottom: 4px;
+  }
+
+  .linea {
+    border-bottom: 1.5px dashed var(--verde);
+    height: 15px;
+  }
+
+  .caja-qr {
+    background: #FFFFFF;
+    border: 2.5px solid var(--dorado);
+    border-radius: 10px;
+    padding: 5px;
+    text-align: center;
+    color: #1A1205;
+  }
+
+  .caja-qr img {
+    width: 0.88in;
+    height: 0.88in;
+    display: block;
+    margin: 0 auto 2px;
+  }
+
+  .caja-qr span {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 7.2px;
+    font-weight: 800;
+    color: var(--verde);
+    text-transform: uppercase;
+  }
+
+  .etiqueta-pie {
+    background: rgba(14, 59, 43, 0.92);
+    border: 1px solid rgba(246, 226, 156, 0.55);
+    border-radius: 7px;
+    padding: 4px 8px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 8.8px;
+    color: #FFF9EE;
+  }
+
+  .etiqueta-pie strong {
+    color: var(--dorado-claro);
+  }
+
+  /* HOJA 2: 2 GUÍAS MEDIA CARTA */
+  .grid-guias {
+    display: grid;
+    grid-template-rows: repeat(2, 4.9in);
+    gap: 0.2in;
+  }
+
   .guia {
-    border: 2px solid #1b4d3e; border-radius: 10px; padding: 12px 14px;
-    margin-bottom: 8mm; background: #fffdf8; min-height: 114mm;
-    display: flex; flex-direction: column; justify-content: space-between;
+    border: 3.5px solid var(--dorado);
+    border-radius: 16px;
+    background: var(--crema);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
-  .guia h3 {
-    background: #1b4d3e; color: #f9e79f; padding: 6px 10px; border-radius: 6px;
-    font-size: 12.5px; text-align: center; border: 1px solid #d4af37; margin-bottom: 8px;
+
+  .guia-header {
+    background: linear-gradient(120deg, var(--rojo) 0%, #640B15 55%, var(--verde) 100%);
+    color: #FFFFFF;
+    padding: 14px 20px;
+    border-bottom: 3px solid var(--dorado);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-  .guia-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 10.8px; line-height: 1.45; }
-  .guia h4 { color: #8b0000; margin-bottom: 4px; font-size: 11.2px; }
-  .guia ul { padding-left: 16px; }
-  .guia li { margin-bottom: 4px; }
-  .guia-pie {
-    border-top: 1.5px dashed #d4af37; padding-top: 5px; text-align: center;
-    font-size: 9.5px; color: #5c0000; font-weight: 700;
+
+  .guia-header h2 {
+    font-size: 22px;
+    color: var(--dorado-claro);
   }
+
+  .guia-header p {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #FFF9EE;
+    margin-top: 2px;
+  }
+
+  .guia-icono {
+    font-size: 24px;
+    color: var(--dorado-claro);
+  }
+
+  .guia-cuerpo {
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    flex: 1;
+    align-items: stretch;
+  }
+
+  .paso {
+    background: #FFFFFF;
+    border: 1.8px solid var(--dorado);
+    border-top: 5px solid var(--rojo-vivo);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: Arial, sans-serif;
+  }
+
+  .paso.verde {
+    border-top-color: var(--verde-claro);
+  }
+
+  .paso h3 {
+    font-size: 12px;
+    color: var(--rojo);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .paso.verde h3 {
+    color: var(--verde);
+  }
+
+  .paso p {
+    font-size: 11px;
+    line-height: 1.42;
+    color: #2B211E;
+  }
+
+  .guia-footer {
+    background: var(--verde);
+    color: var(--crema);
+    border-top: 2px solid var(--dorado);
+    padding: 9px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    font-size: 10.5px;
+  }
+
+  .guia-footer strong {
+    color: var(--dorado-claro);
+  }
+
   @media print {
-    body { background: #fff; }
-    .barra-print { display: none; }
-    .hoja { margin: 0; border: none; width: auto; min-height: auto; padding: 0; }
+    body {
+      background: #FFFFFF !important;
+      padding: 0 !important;
+    }
+    .barra-ayuda {
+      display: none !important;
+    }
+    .hoja {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      min-height: auto !important;
+    }
   }
 </style>
 </head>
 <body>
 
-<div class="barra-print">
-  <span>Tamaño Carta vertical · 3 hojas listas con QR</span>
-  <button type="button" onclick="window.print()">🖨️ Guardar como PDF / Imprimir</button>
+<div class="barra-ayuda">
+  <div>
+    <strong>Para guardar con todos los colores:</strong> en la ventana de impresión selecciona
+    <em>Guardar como PDF</em>, abre <em>Más ajustes</em> y marca <strong>Gráficos de fondo</strong>.
+  </div>
+  <button onclick="window.print()">Imprimir / Guardar PDF</button>
 </div>
 
+<!-- HOJA 1: 6 ETIQUETAS QR -->
 <section class="hoja">
-  <div class="titulo-hoja">Hoja 1 · Talonario de Comandas de Encargo — Sabor Navideño</div>
-  <div class="grid-comandas" id="contenedor-comandas"></div>
-</section>
-
-<section class="hoja">
-  <div class="titulo-hoja">Hoja 2 · Etiquetas Recortables de Regalo con QR</div>
   <div class="grid-etiquetas" id="contenedor-etiquetas"></div>
 </section>
 
+<!-- HOJA 2: 2 GUÍAS MEDIA CARTA -->
 <section class="hoja">
-  <div class="titulo-hoja">Hoja 3 · Guía de Conservación y Recalentado (2 tarjetas media carta)</div>
-  <div id="contenedor-guias"></div>
+  <div class="grid-guias" id="contenedor-guias"></div>
 </section>
 
 <script>
-  var hostCorto = "tiny" + "url" + ".com";
-  var rutaCorta = "sabor-navideno-hallacas";
-  var textoVisible = hostCorto + "/" + rutaCorta;
-  var urlCatalogo = "https://" + textoVisible;
+  const urlQR = "https://qrserver.com" +
+    encodeURIComponent("https://tinyurl.com");
 
-  var hostQr = "api." + "qr" + "server" + ".com";
-  var urlQr = "https://" + hostQr + "/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(urlCatalogo);
+  const etiquetasEl = document.getElementById("contenedor-etiquetas");
+  for (let i = 0; i < 6; i++) {
+    etiquetasEl.innerHTML += `
+      <article class="etiqueta">
+        <div class="etiqueta-top">
+          <span class="sello">★ Edición Especial de Navidad ★</span>
+          <div class="marca">Sabor Navideño</div>
+          <div class="frase">«Hechas con amor para llenar tu mesa de unión, sabor y alegría.»</div>
+        </div>
 
-  var comandasHtml = "";
-  for (var i = 1; i <= 4; i++) {
-    comandasHtml +=
-      '<div class="comanda">' +
-        '<div class="comanda-head"><span>SABOR NAVIDEÑO</span><span>Pedido #______</span></div>' +
-        '<div class="linea"><strong>Cliente:</strong></div>' +
-        '<div class="linea"><strong>Teléfono:</strong></div>' +
-        '<div class="linea"><strong>Dirección:</strong></div>' +
-        '<div class="linea"><strong>Entrega (fecha / hora):</strong></div>' +
-        '<table>' +
-          '<tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subt.</th></tr>' +
-          '<tr><td>Hallaca Tradicional</td><td></td><td>$4,00</td><td></td></tr>' +
-          '<tr><td>Combo Familiar (12x11)</td><td></td><td>$44,00</td><td></td></tr>' +
-          '<tr><td>Torta / Corona Navideña</td><td></td><td>Cons.</td><td></td></tr>' +
-          '<tr><td>Brazo Gitano Chocolate</td><td></td><td>Cons.</td><td></td></tr>' +
-        '</table>' +
-        '<div class="linea"><strong>Total $:</strong> &nbsp;&nbsp; <strong>Tasa BCV:</strong> &nbsp;&nbsp; <strong>Ref. Bs.:</strong></div>' +
-        '<div class="linea"><strong>Abono:</strong> &nbsp;&nbsp;&nbsp;&nbsp; <strong>Saldo pendiente:</strong></div>' +
-        '<div class="linea"><strong>Pago:</strong> ☐ Divisas ☐ Pago Móvil &nbsp; ☐ Entregado</div>' +
-        '<div class="pie-mini">WA: +58 414-8775725 | +58 424-9691676<br>' + textoVisible + '</div>' +
-      '</div>';
+        <div class="etiqueta-centro">
+          <div class="campos">
+            <div class="campo">
+              <label>Para:</label>
+              <div class="linea"></div>
+            </div>
+            <div class="campo">
+              <label>De:</label>
+              <div class="linea"></div>
+            </div>
+          </div>
+          <div class="caja-qr">
+            <img src="${urlQR}" alt="Código QR catálogo Sabor Navideño">
+            <span>Escanea el catálogo</span>
+          </div>
+        </div>
+
+        <div class="etiqueta-pie">
+          Catálogo: <strong>tinyurl.com/sabor-navideno-hallacas</strong>
+        </div>
+      </article>
+    `;
   }
-  document.getElementById("contenedor-comandas").innerHTML = comandasHtml;
 
-  var etiquetasHtml = "";
-  for (var j = 1; j <= 6; j++) {
-    etiquetasHtml +=
-      '<div class="etiqueta">' +
-        '<div class="etiqueta-top">🎄 ¡FELIZ NAVIDAD! · SABOR NAVIDEÑO 🎄</div>' +
-        '<div class="etiqueta-cuerpo">' +
-          '<div class="etiqueta-campos">' +
-            '<div class="campo-regalo"><strong>Para:</strong></div>' +
-            '<div class="campo-regalo"><strong>De:</strong> Sabor Navideño</div>' +
-          '</div>' +
-          '<img class="qr-img" src="' + urlQr + '" alt="Código QR del catálogo">' +
-        '</div>' +
-        '<div class="saludo">Hecho en casa con tradición y cariño</div>' +
-        '<div class="etiqueta-pie">Pedidos: +58 414-8775725 | +58 424-9691676<br>' + textoVisible + '</div>' +
-      '</div>';
-  }
-  document.getElementById("contenedor-etiquetas").innerHTML = etiquetasHtml;
+  const guiasEl = document.getElementById("contenedor-guias");
+  for (let i = 0; i < 2; i++) {
+    guiasEl.innerHTML += `
+      <article class="guia">
+        <header class="guia-header">
+          <div>
+            <h2>Guía de Cuidado y Recalentado</h2>
+            <p>Sabor Navideño · Conserva el aroma de la hoja y el guiso recién hecho</p>
+          </div>
+          <div class="guia-icono">✦ ❄ ✦</div>
+        </header>
 
-  var guiaTarjeta =
-    '<div class="guia">' +
-      '<h3>✨ Guía de Cuidado y Recalentado — Sabor Navideño ✨</h3>' +
-      '<div class="guia-cols">' +
-        '<div>' +
-          '<h4>🫔 Hallacas Tradicionales</h4>' +
-          '<ul>' +
-            '<li><strong>Nevera:</strong> bien envueltas hasta 4 días.</li>' +
-            '<li><strong>Congelador:</strong> en bolsa cerrada hasta 3 semanas.</li>' +
-            '<li><strong>Agua caliente:</strong> sumérgelas amarradas 15 a 20 min (25 a 30 min si estaban congeladas).</li>' +
-            '<li><strong>Vapor / microondas:</strong> al vapor 15 min; en microondas envuelta en servilleta húmeda de 2 a 3 min.</li>' +
-          '</ul>' +
-        '</div>' +
-        '<div>' +
-          '<h4>🎂 Tortas y Brazos Gitanos</h4>' +
-          '<ul>' +
-            '<li><strong>Torta negra glaseada:</strong> en envase cerrado en lugar fresco; dura varios días manteniendo la humedad.</li>' +
-            '<li><strong>Tortas con crema y coronas:</strong> refrigeradas y tapadas para proteger el decorado.</li>' +
-            '<li><strong>Brazo gitano de chocolate:</strong> en nevera y sacarlo 15 min antes de cortar para suavizar la cubierta.</li>' +
-          '</ul>' +
-        '</div>' +
-      '</div>' +
-      '<div class="guia-pie">Encargos: +58 414-8775725 | +58 424-9691676 · ' + textoVisible + '</div>' +
-    '</div>';
-  document.getElementById("contenedor-guias").innerHTML = guiaTarjeta + guiaTarjeta;
-</script>
-</body>
-</html>
+        <div class="guia-cuerpo">
+          <div class="paso">
+            <h3>1. Conservación</h3>
+            <p>En nevera duran de <strong>3 a 4 días</strong> bien cerradas. Para guardarlas más tiempo, congélalas envueltas en bolsa hermética hasta por <strong>30 días</strong>.</p>
+          </div>
+          <div class="paso verde">
+            <h3>2. En olla (recomendado)</h3>
+            <p>Coloca agua hirviendo que cubra las hallacas y calienta tapadas por <strong>15 a 20 minutos</strong> (o <strong>30 a 35 minutos</strong> si salen del congelador).</p>
+          </div>
+          <div class="paso">
+            <h3>3. Vapor o microondas</h3>
