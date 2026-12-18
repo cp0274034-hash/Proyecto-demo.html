@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor Navideño - Pedidos de Hallacas</title>
+<style>
+  :root { --rojo: #8b0000; --verde: #1b4d3e; --dorado: #d4af37; --wa: #25D366; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+  body { background: #fdfaf5; color: #222; padding-bottom: 40px; }
+  header { background: linear-gradient(135deg, var(--rojo), #b30000); color: #fff; text-align: center; padding: 25px 15px; border-bottom: 4px solid var(--dorado); }
+  header h1 { color: #f9e79f; font-size: 1.8rem; margin-bottom: 5px; }
+  .badge { display: inline-block; background: var(--verde); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; margin-top: 10px; border: 1px solid var(--dorado); }
+  .container { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+  h2 { text-align: center; color: var(--rojo); margin: 20px 0 15px; border-bottom: 2px solid var(--dorado); padding-bottom: 6px; font-size: 1.3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; border: 2px solid var(--dorado); box-shadow: 0 3px 10px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+  .card img { width: 100%; height: 200px; object-fit: cover; background: #eee; border-bottom: 2px solid var(--dorado); }
+  .card-body { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .card h3 { color: var(--rojo); margin-bottom: 6px; font-size: 1.2rem; }
+  .card p { font-size: 0.9rem; color: #555; margin-bottom: 12px; }
+  .precio { font-size: 1.5rem; font-weight: bold; color: var(--verde); margin-bottom: 12px; }
+  .controles { display: flex; align-items: center; justify-content: space-between; background: #f2f2f2; padding: 8px 12px; border-radius: 8px; }
+  .btn-group { display: flex; align-items: center; gap: 12px; }
+  .btn-cant { background: var(--rojo); color: #fff; border: none; width: 36px; height: 36px; border-radius: 8px; font-size: 1.3rem; font-weight: bold; cursor: pointer; }
+  .cant-num { font-size: 1.2rem; font-weight: bold; min-width: 20px; text-align: center; }
+  .form-box { background: #fff; padding: 20px; border-radius: 12px; border-top: 5px solid var(--verde); box-shadow: 0 3px 10px rgba(0,0,0,0.08); margin-top: 25px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.95rem; }
+  .field input, .field select, .field textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+  .total-box { background: #f9f5eb; border: 1px dashed var(--dorado); padding: 15px; border-radius: 8px; text-align: center; margin: 15px 0; }
+  .total-precio { font-size: 1.6rem; font-weight: bold; color: var(--rojo); margin-top: 4px; }
+  .wa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 550px) { .wa-grid { grid-template-columns: 1fr; } }
+  .btn-wa { background: var(--wa); color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; width: 100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎄 ¡SABOR NAVIDEÑO! 🎄</h1>
+  <p>Ricas Hallacas Caseras por Encargo</p>
+  <div class="badge">📍 Entregas en Puerto Ordaz y Barrancas del Orinoco</div>
+</header>
+
+<div class="container">
+  <h2>Nuestra Preparación 100% Casera</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://ibb.co" alt="Ingredientes frescos">
+      <div class="card-body"><strong>Ingredientes frescos del día</strong></div>
+    </div>
+    <div class="card">
+      <img src="https://ibb.co" alt="Armado de hallaca">
+      <div class="card-body"><strong>Guiso bien resuelto y masa suave</strong></div>
+    </div>
+    <div class="card">
+      <img src="https://ibb.co" alt="Hallacas listas">
+      <div class="card-body"><strong>Listas para tu mesa navideña</strong></div>
+    </div>
+  </div>
+
+  <h2>Selecciona tu Pedido</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://ibb.co" alt="Hallaca Tradicional">
+      <div class="card-body">
+        <div>
+          <h3>🫔 Hallaca Tradicional (Unidad)</h3>
+          <p>Masa suavita onotada, guiso bien resuelto, aceitunas, pasas, huevo, papa, cebolla y pimentón.</p>
+        </div>
+        <div>
+          <div class="precio">$4 <small style="font-size:0.85rem;color:#666">c/u</small></div>
+          <div class="controles">
+            <span>Cantidad:</span>
+            <div class="btn-group">
+              <button type="button" class="btn-cant" onclick="cambiar('unidad', -1)">-</button>
+              <span class="cant-num" id="cant-unidad">0</span>
+              <button type="button" class="btn-cant" onclick="cambiar('unidad', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://ibb.co" alt="Combo Familiar">
+      <div class="card-body">
+        <div>
+          <h3>🎁 Combo Familiar (12x11)</h3>
+          <p><strong>Lleva 12 Hallacas y Paga 11.</strong> Ahorras $4. Ideal para compartir en familia.</p>
+        </div>
+        <div>
+          <div class="precio">$44 <small style="font-size:0.85rem;color:#666">(Antes $48)</small></div>
+          <div class="controles">
+            <span>Combos:</span>
+            <div class="btn-group">
+              <button type="button" class="btn-cant" onclick="cambiar('combo', -1)">-</button>
+              <span class="cant-num" id="cant-combo">0</span>
+              <button type="button" class="btn-cant" onclick="cambiar('combo', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-box">
+    <h2 style="margin-top:0">Datos para tu Encargo</h2>
+    <div class="field">
+      <label>Tu Nombre:</label>
+      <input type="text" id="nombre" placeholder="Ej. María González">
+    </div>
+    <div class="field">
+      <label>Zona de Entrega:</label>
+      <select id="zona">
+        <option value="Puerto Ordaz">Puerto Ordaz</option>
+        <option value="Barrancas del Orinoco">Barrancas del Orinoco</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Fecha deseada:</label>
+      <input type="text" id="fecha" placeholder="Ej. 24 de diciembre">
+    </div>
+    <div class="field">
+      <label>Dirección o notas:</label>
+      <textarea id="notas" rows="2" placeholder="Sector, urbanización o detalles..."></textarea>
+    </div>
+
+    <div class="total-box">
+      <div id="detalle">No has seleccionado productos aún</div>
+      <div class="total-precio" id="total">Total: $0</div>
+    </div>
+
+    <div class="wa-grid">
+      <button type="button" class="btn-wa" onclick="pedir('584148775725')">📲 Pedir al +58 414-8775725</button>
+      <button type="button" class="btn-wa" onclick="pedir('584249691676')">📲 Pedir al +58 424-9691676</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let cant = { unidad: 0, combo: 0 };
+  function cambiar(tipo, d) {
+    cant[tipo] = Math.max(0, cant[tipo] + d);
+    document.getElementById('cant-' + tipo).innerText = cant[tipo];
+    let tot = (cant.unidad * 4) + (cant.combo * 44);
+    let hallacas = cant.unidad + (cant.combo * 12);
+    document.getElementById('detalle').innerText = hallacas > 0 ? `Total: ${hallacas} hallacas seleccionadas` : 'No has seleccionado productos aún';
+    document.getElementById('total').innerText = `Total: $${tot}`;
+  }
+  function pedir(tel) {
+    let tot = (cant.unidad * 4) + (cant.combo * 44);
+    if (tot === 0) return alert('Selecciona al menos una hallaca o combo.');
+    let nom = document.getElementById('nombre').value.trim() || 'No indicado';
+    let zona = document.getElementById('zona').value;
+    let fecha = document.getElementById('fecha').value.trim() || 'Por coordinar';
+    let notas = document.getElementById('notas').value.trim() || 'Ninguna';
+    let msg = `🎄 *PEDIDO DE HALLACAS* 🎄\n👤 *Cliente:* ${nom}\n📍 *Zona:* ${zona}\n📅 *Fecha:* ${fecha}\n🛒 *Pedido:* ${cant.unidad} unid. + ${cant.combo} combo(s)\n💰 *Total:* $${tot}\n📝 *Notas:* ${notas}`;
+    window.open(`https://wa.me{tel}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+</script>
+</body>
+</html>
