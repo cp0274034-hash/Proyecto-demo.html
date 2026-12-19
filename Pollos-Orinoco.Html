@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pollo Directo de Granja · Maturín</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a href="#inicio" class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Pollo Directo de Granja · Maturín</span>
+    </a>
+    <nav class="nav" aria-label="Canales del catálogo">
+      <a href="#inicio" data-route="inicio">Inicio</a>
+      <a href="#detal" data-route="detal">Al Detal</a>
+      <a href="#rapida" data-route="rapida">Comida Rápida</a>
+      <a href="#polleras" data-route="polleras">Polleras y Restaurantes</a>
+    </nav>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <aside id="cart-bar" class="cart-bar hidden" aria-live="polite">
+    <div id="cart-summary" class="cart-summary"></div>
+    <div class="cart-actions">
+      <button id="open-checkout" class="btn-wa" type="button">Revisar y pagar</button>
+      <button id="clear-cart" class="btn-ghost" type="button">Vaciar</button>
+    </div>
+  </aside>
+
+  <dialog id="checkout-modal" class="modal">
+    <form method="dialog" class="modal-card" id="checkout-form">
+      <div class="modal-head">
+        <h3>Confirmar pedido y Pago Móvil</h3>
+        <button id="close-modal" class="icon-btn" type="button" aria-label="Cerrar">×</button>
+      </div>
+
+      <div id="checkout-lines" class="checkout-lines"></div>
+
+      <section class="pago-box" aria-label="Datos de Pago Móvil">
+        <div class="pago-head">
+          <span class="pago-tag">Pago Móvil · Banco de Venezuela</span>
+          <button id="copy-pago" class="btn-mini" type="button">Copiar datos</button>
+        </div>
+        <div class="pago-grid">
+          <div><small>Banco</small><strong id="pm-banco">0102</strong></div>
+          <div><small>Cédula</small><strong id="pm-cedula">26533412</strong></div>
+          <div><small>Teléfono</small><strong id="pm-tel">04121682676</strong></div>
+          <div><small>Monto exacto</small><strong id="pm-monto">Bs 0.00</strong></div>
+        </div>
+      </section>
+
+      <div class="field-grid">
+        <label>
+          Nombre o negocio
+          <input id="cli-nombre" type="text" placeholder="Ej. Puesto La Esquina / Ana Pérez" required />
+        </label>
+        <label>
+          Sector o punto de entrega
+          <input id="cli-zona" type="text" placeholder="Ej. Calle del Hambre / Santa Cruz" required />
+        </label>
+        <label>
+          Método de pago
+          <select id="cli-pago">
+            <option value="Pago Móvil (0102 · tasa BCV)">Pago Móvil (0102 · tasa BCV)</option>
+            <option value="Efectivo USD">Efectivo USD</option>
+            <option value="Efectivo Bs (tasa BCV)">Efectivo Bs (tasa BCV)</option>
+          </select>
+        </label>
+        <label>
+          Referencia o nota (opcional)
+          <input id="cli-nota" type="text" placeholder="Ej. Ref. 4821 · Entrega media tarde" />
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="copy-order" class="btn-secondary" type="button">Copiar resumen</button>
+        <button id="send-wa" class="btn-wa" type="submit">Enviar por WhatsApp</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #d5dde6;
+  --gold: #c8963e;
+  --gold-soft: #f7e6c4;
+  --detal: #0b2e23;
+  --rapida: #6b2410;
+  --polleras: #162e4d;
+  --wa: #15803d;
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top right, #e9eef3 0%, var(--bg) 52%);
+  color: var(--ink);
+  padding-bottom: 96px;
+  line-height: 1.45;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--detal);
+  color: #fff;
+  padding: 13px 20px;
+  border-bottom: 4px solid var(--gold);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.25s ease;
+}
+
+.topbar.theme-rapida { background: var(--rapida); }
+.topbar.theme-polleras { background: var(--polleras); }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.brand-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(200, 150, 62, 0.25);
+}
+
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.84rem;
+  padding: 6px 11px;
+  border-radius: 8px;
+}
+
+.nav a:hover { background: rgba(255, 255, 255, 0.12); }
+.nav a.active { background: rgba(255, 255, 255, 0.22); color: #fff; font-weight: 650; }
+
+.container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
+
+.hero {
+  background: linear-gradient(135deg, var(--detal) 0%, #134435 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  border-bottom: 4px solid var(--gold);
+  padding: 26px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.hero.rapida { background: linear-gradient(135deg, var(--rapida) 0%, #8b3218 100%); }
+.hero.polleras { background: linear-gradient(135deg, var(--polleras) 0%, #224470 100%); }
+
+.kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 6px;
+}
+
+.hero h1 { margin: 0 0 6px; font-size: 1.65rem; line-height: 1.18; letter-spacing: -0.02em; }
+.hero p { margin: 0; color: #e2e8f0; font-size: 0.92rem; max-width: 68ch; }
+
+.pago-box {
+  background: linear-gradient(135deg, #0b2e23 0%, #123f31 100%);
+  color: #fff;
+  border: 1px solid rgba(200, 150, 62, 0.55);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.modal .pago-box { margin-bottom: 0; }
+
+.pago-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.pago-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.pago-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.pago-grid small { display: block; font-size: 0.7rem; color: #cbd5e1; }
+.pago-grid strong { font-size: 0.98rem; font-variant-numeric: tabular-nums; color: #fff; }
+
+.btn-mini {
+  border: 1px solid rgba(247, 230, 196, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 7px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.btn-mini:hover { background: rgba(255, 255, 255, 0.22); }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+}
+
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.toolbar input[type="search"],
+.toolbar input[type="number"] {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.85rem;
+}
+
+.toolbar input[type="number"] { width: 102px; font-weight: 650; }
+.toolbar input[type="search"] { width: 210px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.card-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  background: #e2e8f0;
+}
+
+.card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.card h2, .card h3 { margin: 0; font-size: 1.04rem; color: var(--ink); }
+.card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.sku { font-family: ui-monospace, monospace; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.badge.limit { background: #fee2e2; color: #7f1d1d; }
+.badge.priv { background: #fef3c7; color: #78350f; }
+
+.price-block { font-size: 0.98rem; font-weight: 750; color: var(--detal); font-variant-numeric: tabular-nums; }
+.price-block.rapida { color: var(--rapida); }
+.price-block.polleras { color: var(--polleras); }
+.price-block span { display: block; font-size: 0.77rem; font-weight: 500; color: var(--muted); }
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 4px;
+  background: #f8fafc;
+}
+
+.qty-row button {
+  width: 34px;
+  height: 32px;
+  border: 0;
+  border-radius: 7px;
+  background: #e2e8f0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qty-row button:hover { background: #cbd5e1; }
+.qty-row span { font-size: 0.85rem; font-weight: 650; }
+
+.btn, .btn-wa, .btn-ghost, .btn-secondary {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-weight: 650;
+  font-size: 0.87rem;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  display: inline-block;
+}
+
+.btn { background: var(--detal); color: #fff; }
+.btn.rapida { background: var(--rapida); }
+.btn.polleras { background: var(--polleras); }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-secondary { background: #e2e8f0; color: var(--ink); }
+.btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+.gate {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--rapida);
+  border-radius: var(--radius);
+  padding: 22px;
+  max-width: 440px;
+  box-shadow: var(--shadow);
+}
+
+.gate input {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 10px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.cart-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: #0f172a;
+  color: #fff;
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2px solid var(--gold);
+}
+
+.cart-summary { font-size: 0.88rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cart-actions { display: flex; gap: 8px; }
+
+.modal {
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  max-width: 540px;
+  width: calc(100% - 24px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.38);
+}
+
+.modal::backdrop { background: rgba(15, 23, 42, 0.58); }
+.modal-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; }
+.modal-head h3 { margin: 0; font-size: 1.06rem; }
+.icon-btn { border: 0; background: transparent; font-size: 1.4rem; cursor: pointer; color: var(--muted); }
+
+.checkout-lines {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 0.83rem;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.field-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.field-grid input, .field-grid select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 0.86rem; color: var(--ink); }
+.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 80px;
+  z-index: 40;
+  background: #1e293b;
+  color: #fff;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+
+.hidden { display: none !important; }
+const CONFIG = {
+  whatsapp: "584121682676",
+  pagoMovil: {
+    banco: "0102",
+    cedula: "26533412",
+    telefono: "04121682676"
+  },
+  tasaBCV: 947.4028,
+  bcvApiUrl: "https://dolarapi.com",
+  claveMayorista: "MAT26"
+};
+
+const FALLBACK_SVG =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(
+    '<svg xmlns="http://w3.org" width="640" height="360">' +
+      '<rect width="100%" height="100%" fill="#0b2e23"/>' +
+      '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" ' +
+      'fill="#f3d28f" font-family="sans-serif" font-size="22" font-weight="bold">' +
+      "Pollo Directo de Granja · Maturín</text></svg>"
+  );
+
+const IMGS = {
+  entero: "https://wikimedia.org",
+  pechuga: "https://wikimedia.org",
+  muslo: "https://wikimedia.org",
+  alas: "https://wikimedia.org"
+};
+
+const PERFILES = [
+  {
+    ruta: "detal",
+    clase: "",
+    etiqueta: "Acceso público",
+    badgeClase: "badge",
+    titulo: "Al Detal (Jornadas)",
+    desc: "Pollo entero M desde $4,90/kg, cortes frescos XL, carapacho para sopa y menudos.",
+    cta: "Entrar a Al Detal",
+    img: IMGS.entero
+  },
+  {
+    ruta: "rapida",
+    clase: "rapida",
+    etiqueta: "Canal mayorista",
+    badgeClase: "badge priv",
+    titulo: "Comida Rápida",
+    desc: "Sacos de 5 y 10 kg en bolsas internas planas de 2,5 kg con entrega directa a media tarde.",
+    cta: "Entrar a Comida Rápida",
+    img: IMGS.pechuga
+  },
+  {
+    ruta: "polleras",
+    clase: "polleras",
+    etiqueta: "Canal mayorista",
+    badgeClase: "badge priv",
+    titulo: "Polleras y Restaurantes",
+    desc: "Lotes calibrados P (1,4–1,6 kg) sacados antes de los 45 días, M y G bajo reserva.",
+    cta: "Entrar a Polleras",
+    img: IMGS.muslo
+  }
+];
+const CATALOGO = {
+  detal: {
+    kicker: "Canal 01 · Enlace público",
+    titulo: "Jornadas al Detal",
+    subtitulo: "Piso común $4,90/kg en pollo entero M · Mesa fría y pago a tasa BCV",
+    privado: false,
+    items: [
+      { sku: "DET-01", nombre: "Pollo entero M (1,8–2,1 kg)", desc: "Ave limpia y refrigerada para consumo familiar.", unidad: "kg", step: 1, minQty: 1, precio: 4.90, estado: "Disponible", img: IMGS.entero },
+      { sku: "DET-02", nombre: "Alas frescas", desc: "Bolsas de 500 g o 1 kg listas para freír o asar.", unidad: "kg", step: 0.5, minQty: 0.5, precio: 5.00, estado: "Disponible", img: IMGS.alas },
+      { sku: "DET-03", nombre: "Muslo y contramuslo (con hueso)", desc: "Piezas separadas en bandejas de peso parejo.", unidad: "kg", step: 0.5, minQty: 0.5, precio: 5.50, estado: "Disponible", img: IMGS.muslo },
+      { sku: "DET-04", nombre: "Recortes magros", desc: "Tiras limpias sin hueso para mechar o guisar.", unidad: "kg", step: 0.5, minQty: 0.5, precio: 5.80, estado: "Disponible", img: IMGS.pechuga },
+      { sku: "DET-05", nombre: "Pechuga entera con hueso", desc: "Corte completo de aves XL de alto rendimiento.", unidad: "kg", step: 0.5, minQty: 0.5, precio: 6.10, estado: "Disponible", img: IMGS.pechuga },
+      { sku: "DET-06", nombre: "Pechuga fileteada limpia", desc: "Filetes sin hueso ni piel cortados al momento.", unidad: "kg", step: 0.5, minQty: 0.5, precio: 7.50, estado: "Disponible", img: IMGS.pechuga },
+      { sku: "DET-07", nombre: "Carapacho y espinazo (sopa)", desc: "Bolsas económicas para caldos y sopas.", unidad: "kg", step: 1, minQty: 1, precio: 3.05, estado: "Disponible", img: IMGS.entero },
+      { sku: "DET-08", nombre: "Menudos seleccionados", desc: "Patas, hígado, corazón y molleja según lote.", unidad: "kg", step: 0.5, minQty: 0.5, precio: 2.90, estado: "Según lote", img: IMGS.entero }
+    ]
+  },
+  rapida: {
+    kicker: "Canal 02 · Vista privada mayorista",
+    titulo: "Comida Rápida y Comedores",
+    subtitulo: "Sacos de 5 y 10 kg (bolsas internas planas de 2,5 kg) · Entrega propia en cava térmica",
+    privado: true,
+    items: [
+      { sku: "RAP-01", nombre: "Pechuga deshuesada XL · Saco 5 kg", desc: "2 bolsas de 2,5 kg (~6–7 aves XL). Ref. $7,10/kg.", unidad: "saco", step: 1, minQty: 1, precio: 35.50, estado: "Disponible", img: IMGS.pechuga },
+      { sku: "RAP-02", nombre: "Pechuga con hueso XL · Saco 5 kg", desc: "2 bolsas de 2,5 kg (~5 aves XL). Ref. $5,80/kg.", unidad: "saco", step: 1, minQty: 1, precio: 29.00, estado: "Disponible", img: IMGS.pechuga },
+      { sku: "RAP-03", nombre: "Pechuga con hueso XL · Saco 10 kg", desc: "4 bolsas de 2,5 kg (~10 aves XL). Ref. $5,65/kg.", unidad: "saco", step: 1, minQty: 1, precio: 56.50, estado: "Disponible", img: IMGS.pechuga },
+      { sku: "RAP-04", nombre: "Muslo y contramuslo XL · Saco 5 kg", desc: "2 bolsas de 2,5 kg (~6 aves XL). Ref. $5,20/kg.", unidad: "saco", step: 1, minQty: 1, precio: 26.00, estado: "Disponible", img: IMGS.muslo },
+      { sku: "RAP-05", nombre: "Muslo y contramuslo XL · Saco 10 kg", desc: "4 bolsas de 2,5 kg (~12 aves XL). Ref. $5,05/kg.", unidad: "saco", step: 1, minQty: 1, precio: 50.50, estado: "Disponible", img: IMGS.muslo },
+      { sku: "RAP-06", nombre: "Alas limpias XL · Saco 5 kg", desc: "Requiere ~18 aves XL. Ref. $4,80/kg (prioridad en combo).", unidad: "saco", step: 1, minQty: 1, precio: 24.00, estado: "Cupo limitado", img: IMGS.alas },
+      { sku: "RAP-07", nombre: "Recortes magros · Bolsa 5 kg", desc: "2 bolsas de 2,5 kg para rellenos. Ref. $5,50/kg.", unidad: "bolsa", step: 1, minQty: 1, precio: 27.50, estado: "Disponible", img: IMGS.pechuga }
+    ]
+  },
+  polleras: {
+    kicker: "Canal 03 · Vista privada mayorista",
+    titulo: "Polleras y Restaurantes",
+    subtitulo: "Lotes calibrados (mín. 10 aves) · Aves jóvenes antes de 45 días bajo reserva",
+    privado: true,
+    items: [
+      { sku: "POL-P", nombre: "Lote Pequeño P (1,4–1,6 kg)", desc: "Ref. $4,65/kg (~1,50 kg/ave). Cocción uniforme junto al hueso.", unidad: "ave", step: 5, minQty: 10, precio: 6.98, estado: "Reserva previa", img: IMGS.entero },
+      { sku: "POL-M", nombre: "Lote Mediano M (1,8–2,1 kg)", desc: "Ref. $4,75/kg (~1,95 kg/ave). Rinde 4 a 5 porciones por ave.", unidad: "ave", step: 5, minQty: 10, precio: 9.26, estado: "Según stock", img: IMGS.entero },
+      { sku: "POL-G", nombre: "Lote Grande G (2,3–2,5 kg)", desc: "Ref. $4,70/kg (~2,40 kg/ave). Exclusivo para picar por presas.", unidad: "ave", step: 5, minQty: 10, precio: 11.28, estado: "Bajo pedido", img: IMGS.muslo }
+    ]
+  }
+};
+const STORAGE_KEY = "pollo_granja_maturin_v4";
+const saved = (() => {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+})();
+
+const carrito = saved.carrito && typeof saved.carrito === "object" ? saved.carrito : {};
+const accesoOk = saved.accesoOk || { rapida: false, polleras: false };
+let tasaActual = Number(saved.tasaBCV) > 0 ? Number(saved.tasaBCV) : CONFIG.tasaBCV;
+let tasaManual = Boolean(saved.tasaManual);
+let tasaFecha = saved.tasaFecha || "";
+let filtroTexto = "";
+
+const app = document.getElementById("app");
+const topbar = document.getElementById("topbar");
+const cartBar = document.getElementById("cart-bar");
+const cartSummary = document.getElementById("cart-summary");
+const toastEl = document.getElementById("toast");
+const modal = document.getElementById("checkout-modal");
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function persistir() {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({ carrito, accesoOk, tasaBCV: tasaActual, tasaManual, tasaFecha })
+  );
+}
+
+function mostrarToast(texto) {
+  toastEl.textContent = texto;
+  toastEl.classList.remove("hidden");
+  clearTimeout(mostrarToast._t);
+  mostrarToast._t = setTimeout(() => toastEl.classList.add("hidden"), 2000);
+}
+
+async function copiarTexto(texto, okMsg) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    mostrarToast(okMsg);
+  } catch {
+    mostrarToast("No se pudo copiar automáticamente");
+  }
+}
+
+function textoPagoMovil(montoBs = null) {
+  const pm = CONFIG.pagoMovil;
+  const base = `Pago Móvil · Banco: ${pm.banco} · C.I.: ${pm.cedula} · Teléfono: ${pm.telefono}`;
+  return montoBs !== null ? `${base} · Monto: Bs ${montoBs.toFixed(2)}` : base;
+}
+
+function rutaActual() {
+  const h = location.hash.replace("#", "");
+  return ["inicio", "detal", "rapida", "polleras"].includes(h) ? h : "inicio";
+}
+
+function buscarItem(sku) {
+  for (const canal of Object.keys(CATALOGO)) {
+    const found = CATALOGO[canal].items.find((i) => i.sku === sku);
+    if (found) return { canal, ...found };
+  }
+  return null;
+}
+
+for (const [sku, qty] of Object.entries(carrito)) {
+  const item = buscarItem(sku);
+  if (!item || Number(qty) < item.minQty) delete carrito[sku];
+}
+
+function renderInicio() {
+  const pm = CONFIG.pagoMovil;
+  const tarjetas = PERFILES.map(
+    (p) => `
+      <article class="card">
+        <img class="card-img" src="${p.img}" alt="${escapeHtml(p.titulo)}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" />
+        <div class="card-body">
+          <div>
+            <span class="${p.badgeClase}">${escapeHtml(p.etiqueta)}</span>
+            <h2 style="margin-top:8px;">${escapeHtml(p.titulo)}</h2>
+            <p style="margin-top:4px;">${escapeHtml(p.desc)}</p>
+          </div>
+          <a href="#${p.ruta}" class="btn ${p.clase}">${escapeHtml(p.cta)}</a>
+        </div>
+      </article>`
+  ).join("");
+
+  app.innerHTML = `
+    <section class="hero">
+      <div class="kicker">Maturín, estado Monagas · Cadena de frío propia</div>
+      <h1>Elige tu tipo de compra</h1>
+      <p>Una sola dirección web con catálogos independientes para vecinos al detal, comida rápida y polleras.</p>
+    </section>
+    <section class="pago-box">
+      <div class="pago-head">
+        <span class="pago-tag">Datos oficiales de Pago Móvil</span>
+        <button id="copy-pm-home" class="btn-mini" type="button">Copiar Pago Móvil</button>
+      </div>
+      <div class="pago-grid">
+        <div><small>Banco</small><strong>${escapeHtml(pm.banco)}</strong></div>
+        <div><small>Cédula</small><strong>${escapeHtml(pm.cedula)}</strong></div>
+        <div><small>Teléfono / WhatsApp</small><strong>${escapeHtml(pm.telefono)}</strong></div>
+        <div><small>Tasa BCV ref.</small><strong>Bs ${tasaActual.toFixed(2)}</strong></div>
+      </div>
+    </section>
+    <section class="grid">${tarjetas}</section>
+  `;
+
+  document.getElementById("copy-pm-home").onclick = () => {
+    copiarTexto(textoPagoMovil(), "Pago Móvil copiado");
+  };
+}
+
+function renderGate(canal) {
+  const info = CATALOGO[canal];
+  app.innerHTML = `
+    <section class="gate">
+      <h2 style="margin-top:0;">${escapeHtml(info.titulo)}</h2>
+      <p>Ingresa el código de acceso mayorista enviado por WhatsApp (${escapeHtml(CONFIG.pagoMovil.telefono)}).</p>
+      <input id="clave-input" type="password" placeholder="Código de acceso" autocomplete="off" />
+      <button id="clave-btn" class="btn ${canal}" type="button">Entrar al catálogo</button>
+      <p id="clave-err" style="color:#991b1b;font-size:0.84rem;margin:8px 0 0;"></p>
+    </section>
+  `;
+  const validar = () => {
+    const val = document.getElementById("clave-input").value.trim();
+    if (val === CONFIG.claveMayorista) {
+      accesoOk[canal] = true;
+      persistir();
+      render();
+    } else {
+      document.getElementById("clave-err").textContent = "Código incorrecto.";
+    }
+  };
+  document.getElementById("clave-btn").onclick = validar;
+  document.getElementById("clave-input").onkeydown = (e) => { if (e.key === "Enter") validar(); };
+}
+function ajustarCantidad(item, dir) {
+  const actual = Number(carrito[item.sku] || 0);
+  let siguiente;
+  if (dir > 0) {
+    siguiente = actual === 0 ? item.minQty : Number((actual + item.step).toFixed(2));
+  } else {
+    const restado = Number((actual - item.step).toFixed(2));
+    siguiente = restado < item.minQty ? 0 : restado;
+  }
+  if (siguiente <= 0) delete carrito[item.sku];
+  else carrito[item.sku] = siguiente;
+  persistir();
+  pintarTarjetas(item.canal);
+  actualizarCarrito();
+}
+
+function pintarTarjetas(canal) {
+  const grid = document.getElementById("product-grid");
+  if (!grid) return;
+  const q = filtroTexto.trim().toLowerCase();
+  const visibles = CATALOGO[canal].items.filter(
+    (it) => !q || it.nombre.toLowerCase().includes(q) || it.sku.toLowerCase().includes(q)
+  );
+
+  grid.innerHTML =
+    visibles
+      .map((item) => {
+        const qty = carrito[item.sku] || 0;
+        const badgeCls = item.estado === "Cupo limitado" ? "badge limit" : "badge";
+        return `
+          <article class="card">
+            <img class="card-img" src="${item.img}" alt="${escapeHtml(item.nombre)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" />
+            <div class="card-body">
+              <div>
+                <div class="meta-row">
+                  <span class="sku">${escapeHtml(item.sku)}</span>
+                  <span class="${badgeCls}">${escapeHtml(item.estado)}</span>
+                </div>
+                <h3 style="margin-top:6px;">${escapeHtml(item.nombre)}</h3>
+                <p style="margin-top:3px;">${escapeHtml(item.desc)}</p>
+              </div>
+              <div>
+                <div class="price-block ${canal}" style="margin-bottom:8px;">
+                  $${item.precio.toFixed(2)} / ${escapeHtml(item.unidad)}
+                  <span>Bs ${(item.precio * tasaActual).toFixed(2)} a tasa BCV</span>
+                </div>
+                <div class="qty-row">
+                  <button type="button" data-op="-1" data-sku="${item.sku}">−</button>
+                  <span>${qty} ${escapeHtml(item.unidad)}(s)</span>
+                  <button type="button" data-op="1" data-sku="${item.sku}">+</button>
+                </div>
+              </div>
+            </div>
+          </article>`;
+      })
+      .join("") || "<p>No hay productos que coincidan con tu búsqueda.</p>";
+
+  grid.querySelectorAll("button[data-sku]").forEach((btn) => {
+    btn.onclick = () => {
+      const item = buscarItem(btn.dataset.sku);
+      if (item) ajustarCantidad(item, Number(btn.dataset.op));
+    };
+  });
+}
+
+function renderCanal(canal) {
+  const info = CATALOGO[canal];
+  if (info.privado && !accesoOk[canal]) {
+    renderGate(canal);
+    return;
+  }
+
+  const etiquetaFecha = tasaManual
+    ? "manual"
+    : tasaFecha
+      ? `BCV ${tasaFecha.slice(0, 10)}`
+      : "respaldo";
+
+  app.innerHTML = `
+    <section class="hero ${canal}">
+      <div class="kicker">${escapeHtml(info.kicker)}</div>
+      <h1>${escapeHtml(info.titulo)}</h1>
+      <p>${escapeHtml(info.subtitulo)}</p>
+    </section>
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <a href="#inicio" style="color:inherit;font-weight:600;text-decoration:none;">← Cambiar perfil</a>
+        <input id="search-input" type="search" placeholder="Buscar corte o SKU..." value="${escapeHtml(filtroTexto)}" />
+      </div>
+      <div class="toolbar-group">
+        <label>Tasa (${escapeHtml(etiquetaFecha)}):
+          <input id="bcv-input" type="number" step="0.01" min="1" value="${tasaActual.toFixed(2)}" />
+        </label>
+        <button id="sync-bcv" class="btn-secondary" type="button">BCV auto</button>
+      </div>
+    </div>
+    <section id="product-grid" class="grid"></section>
+  `;
+
+  pintarTarjetas(canal);
+
+  document.getElementById("search-input").oninput = (e) => {
+    filtroTexto = e.target.value;
+    pintarTarjetas(canal);
+  };
+
+  document.getElementById("bcv-input").onchange = (e) => {
+    const nueva = parseFloat(e.target.value);
+    if (Number.isFinite(nueva) && nueva > 0) {
+      tasaActual = nueva;
+      tasaManual = true;
+      persistir();
+      renderCanal(canal);
+      actualizarCarrito();
+      mostrarToast(`Tasa manual: Bs ${nueva.toFixed(2)}`);
+    }
+  };
+
+  document.getElementById("sync-bcv").onclick = () => {
+    tasaManual = false;
+    sincronizarTasaBCV(true);
+  };
+}
+
+function resumenPedido(canalActivo = rutaActual()) {
+  const lineas = [];
+  let totalUsd = 0;
+  for (const [sku, qty] of Object.entries(carrito)) {
+    const item = buscarItem(sku);
+    if (!item || qty <= 0) continue;
+    if (canalActivo !== "inicio" && item.canal !== canalActivo) continue;
+    const sub = item.precio * qty;
+    totalUsd += sub;
+    lineas.push(`${item.sku} ${item.nombre}: ${qty} ${item.unidad}(s) ($${sub.toFixed(2)})`);
+  }
+  return { lineas, totalUsd, totalBs: totalUsd * tasaActual };
+}
+
+function construirMensaje() {
+  const canal = rutaActual();
+  const { lineas, totalUsd, totalBs } = resumenPedido(canal);
+  const nombre = document.getElementById("cli-nombre").value.trim();
+  const zona = document.getElementById("cli-zona").value.trim();
+  const pago = document.getElementById("cli-pago").value;
+  const nota = document.getElementById("cli-nota").value.trim();
+  return [
+    `Pedido Pollo Directo de Granja (${canal})`,
+    `Cliente: ${nombre}`,
+    `Sector: ${zona}`,
+    `Pago: ${pago}`,
+    nota ? `Nota: ${nota}` : null,
+    "",
+    ...lineas.map((l) => `- ${l}`),
+    "",
+    `Total ref.: $${totalUsd.toFixed(2)} / Bs ${totalBs.toFixed(2)} (tasa ${tasaActual.toFixed(2)})`,
+    textoPagoMovil(totalBs)
+  ].filter((x) => x !== null).join("\n");
+}
+
+function actualizarCarrito() {
+  const r = rutaActual();
+  if (r === "inicio") {
+    cartBar.classList.add("hidden");
+    return;
+  }
+  const { lineas, totalUsd, totalBs } = resumenPedido(r);
+  if (lineas.length === 0) {
+    cartBar.classList.add("hidden");
+    return;
+  }
+  cartBar.classList.remove("hidden");
+  cartSummary.textContent = `${lineas.length} ítem(s) en ${r} · $${totalUsd.toFixed(2)} / Bs ${totalBs.toFixed(2)}`;
+}
+
+async function sincronizarTasaBCV(forzar = false) {
+  if (tasaManual && !forzar) return;
+  try {
+    const res = await fetch(CONFIG.bcvApiUrl, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const oficial = Number(data.promedio ?? data.venta ?? data.precio);
+    if (Number.isFinite(oficial) && oficial > 0) {
+      tasaActual = oficial;
+      tasaManual = false;
+      tasaFecha = data.fechaActualizacion || "";
+      persistir();
+      render();
+      mostrarToast(`Tasa BCV: Bs ${oficial.toFixed(2)}`);
+    }
+  } catch {
+    if (forzar) mostrarToast("Sin conexión con la API BCV");
+  }
+}
+
+document.getElementById("open-checkout").onclick = () => {
+  const { lineas, totalUsd, totalBs } = resumenPedido(rutaActual());
+  document.getElementById("checkout-lines").innerHTML =
+    lineas.map((l) => `<div>• ${escapeHtml(l)}</div>`).join("") +
+    `<div style="margin-top:6px;font-weight:700;">Total: $${totalUsd.toFixed(2)} / Bs ${totalBs.toFixed(2)}</div>`;
+  document.getElementById("pm-banco").textContent = CONFIG.pagoMovil.banco;
+  document.getElementById("pm-cedula").textContent = CONFIG.pagoMovil.cedula;
+  document.getElementById("pm-tel").textContent = CONFIG.pagoMovil.telefono;
+  document.getElementById("pm-monto").textContent = `Bs ${totalBs.toFixed(2)}`;
+  modal.showModal();
+};
+
+document.getElementById("copy-pago").onclick = () => {
+  const { totalBs } = resumenPedido(rutaActual());
+  copiarTexto(textoPagoMovil(totalBs), "Datos de Pago Móvil copiados");
+};
+
+document.getElementById("close-modal").onclick = () => modal.close();
+
+document.getElementById("copy-order").onclick = () => {
+  if (!document.getElementById("checkout-form").reportValidity()) return;
+  copiarTexto(construirMensaje(), "Resumen copiado");
+};
+
+document.getElementById("checkout-form").onsubmit = (e) => {
+  e.preventDefault();
+  const msg = construirMensaje();
+  window.open(`https://wa.me{CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  modal.close();
+};
+
+document.getElementById("clear-cart").onclick = () => {
+  const r = rutaActual();
+  for (const sku of Object.keys(carrito)) {
+    const item = buscarItem(sku);
+    if (item && item.canal === r) delete carrito[sku];
+  }
+  persistir();
+  render();
+  mostrarToast(`Pedido de ${r} vaciado`);
+};
+
+function render() {
+  const r = rutaActual();
+  topbar.className = "topbar" + (r === "rapida" || r === "polleras" ? ` theme-${r}` : "");
+  document.querySelectorAll(".nav a").forEach((a) => {
+    a.classList.toggle("active", a.dataset.route === r);
+  });
+  if (r === "inicio") renderInicio();
+  else renderCanal(r);
+  actualizarCarrito();
+}
+
+window.addEventListener("hashchange", () => {
+  filtroTexto = "";
+  render();
+});
+
+render();
+sincronizarTasaBCV();
