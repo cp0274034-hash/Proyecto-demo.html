@@ -1203,6 +1203,59 @@
     setTimeout(ordenarTexto, 1950);
   })();
 </script>
+<style>
+  .po-hero-bg .po-bcv-negro,
+  .po-hero-bg .po-bcv-negro *,
+  .po-bcv-negro,
+  .po-bcv-negro * {
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
+    text-shadow: none !important;
+    font-weight: 700 !important;
+  }
+</style>
+
+<script>
+  (function () {
+    function pintarNegro(el) {
+      if (!el || el === document.body) return;
+      el.classList.add("po-bcv-negro");
+      el.style.setProperty("color", "#111111", "important");
+      el.style.setProperty("-webkit-text-fill-color", "#111111", "important");
+      el.style.setProperty("text-shadow", "none", "important");
+    }
+
+    function oscurecerMontoBCV() {
+      const hero = document.querySelector(".po-hero-bg") || document.body;
+      const elementos = hero.querySelectorAll("span, strong, b, div, p, small, a, button");
+
+      elementos.forEach((el) => {
+        const txt = (el.textContent || "").trim();
+        if (!txt || txt.length > 40) return;
+
+        const esEtiqueta = /bcv/i.test(txt);
+        const esMonto = /\d[\d.,]*\s*bs\b/i.test(txt);
+
+        if (esEtiqueta || esMonto) {
+          pintarNegro(el);
+          el.querySelectorAll("*").forEach(pintarNegro);
+
+          if (el.parentElement && (el.parentElement.textContent || "").trim().length <= 40) {
+            pintarNegro(el.parentElement);
+            el.parentElement.querySelectorAll("*").forEach(pintarNegro);
+          }
+        }
+      });
+    }
+
+    oscurecerMontoBCV();
+    setTimeout(oscurecerMontoBCV, 500);
+    setTimeout(oscurecerMontoBCV, 2100);
+
+    const observador = new MutationObserver(oscurecerMontoBCV);
+    observador.observe(document.body, { childList: true, subtree: true, characterData: true });
+  })();
+</script>
 
 </body>
 </html>
