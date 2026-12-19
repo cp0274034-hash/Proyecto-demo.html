@@ -1465,6 +1465,57 @@
     setTimeout(montar, 2300);
   })();
 </script>
+<style>
+  .po-logo-circulo {
+    border-radius: 50% !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #fffaf0 !important;
+    border: 2px solid #fde68a !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28) !important;
+  }
+
+  .po-logo-circulo .po-logo-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: scale(1.42) !important;
+    display: block !important;
+  }
+</style>
+
+<script>
+  (function () {
+    function ponerLogoChef() {
+      const hero = document.querySelector(".po-hero-bg") || document.body;
+      const candidatos = Array.from(hero.querySelectorAll("div, span, a, button"));
+
+      const cuadroPO = candidatos.find((el) => {
+        if (el.classList.contains("po-logo-circulo")) return false;
+        const txt = (el.textContent || "").trim();
+        if (txt !== "PO") return false;
+        const r = el.getBoundingClientRect();
+        return r.width >= 24 && r.width <= 95 && r.height >= 24 && r.height <= 95;
+      });
+
+      if (!cuadroPO) return;
+
+      cuadroPO.textContent = "";
+      cuadroPO.classList.add("po-logo-circulo");
+
+      const img = document.createElement("img");
+      img.src = "logo-po.png";
+      img.alt = "Pollos Orinoco";
+      img.className = "po-logo-img";
+      cuadroPO.appendChild(img);
+    }
+
+    ponerLogoChef();
+    setTimeout(ponerLogoChef, 700);
+    setTimeout(ponerLogoChef, 2400);
+  })();
+</script>
 
 </body>
 </html>
