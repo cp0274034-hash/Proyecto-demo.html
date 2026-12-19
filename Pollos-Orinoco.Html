@@ -15,6 +15,7 @@
       --muted: #6e5f50;
       --accent: #d97706;
       --accent-dark: #b45309;
+      --wa: #16a34a;
       --bcv-bg: #fef3c7;
       --bcv-text: #92400e;
       --danger: #b91c1c;
@@ -27,7 +28,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.4;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
       overflow-x: hidden;
     }
 
@@ -239,6 +240,8 @@
     }
 
     .totals strong { color: var(--accent-dark); font-size: 14.5px; }
+    .promo-note { font-size: 12px; font-weight: 700; color: #15803d; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .field { display: grid; gap: 4px; }
     .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
 
@@ -253,13 +256,41 @@
       outline: none;
     }
 
-    .send-btn {
+    .wa-btn {
       min-height: 44px;
       border-radius: 11px;
-      background: var(--accent);
+      background: var(--wa);
       color: #ffffff;
       font-size: 14px;
       font-weight: 800;
+    }
+
+    .copy-btn {
+      min-height: 38px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ticket-box {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1.5px dashed var(--accent);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .ticket-pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      color: var(--text);
     }
 
     .err-msg { font-size: 12.5px; color: var(--danger); font-weight: 700; }
@@ -269,7 +300,7 @@
       left: 0;
       right: 0;
       bottom: 6px;
-      height: 68px;
+      height: 70px;
       z-index: 25;
       pointer-events: none;
       overflow: hidden;
@@ -279,8 +310,8 @@
       position: absolute;
       left: 0;
       bottom: 4px;
-      width: 56px;
-      height: 50px;
+      width: 64px;
+      height: 54px;
       will-change: transform;
       animation: zigzagRoute 18s linear infinite;
     }
@@ -288,11 +319,11 @@
     .pet-walker.is-eating,
     .pet-walker.is-transformed { animation-play-state: paused; }
 
-    .pet-sprite { width: 56px; height: 50px; transform-origin: center bottom; }
+    .pet-sprite { width: 64px; height: 54px; transform-origin: center bottom; }
     .pet-walker.is-eating .pet-sprite { animation: peckGrain 0.45s ease-in-out infinite; }
     .pet-sprite.pop { animation: popMorph 0.35s ease-out; }
-    .leg-l { transform-origin: 24px 38px; animation: stepL 0.45s ease-in-out infinite; }
-    .leg-r { transform-origin: 33px 38px; animation: stepR 0.45s ease-in-out infinite; }
+    .leg-l { transform-origin: 26px 40px; animation: stepL 0.45s ease-in-out infinite; }
+    .leg-r { transform-origin: 36px 40px; animation: stepR 0.45s ease-in-out infinite; }
     .pet-walker.is-eating .leg-l, .pet-walker.is-eating .leg-r { animation: none; }
 
     .pet-grains { position: absolute; right: -4px; bottom: 2px; display: flex; gap: 3px; }
@@ -300,13 +331,13 @@
 
     @keyframes zigzagRoute {
       0%   { transform: translate(2vw, 0px) scaleX(1); }
-      12%  { transform: translate(23vw, -12px) scaleX(1); }
-      25%  { transform: translate(45vw, 0px) scaleX(1); }
-      37%  { transform: translate(67vw, -12px) scaleX(1); }
-      49%  { transform: translate(82vw, 0px) scaleX(1); }
-      50%  { transform: translate(82vw, 0px) scaleX(-1); }
-      62%  { transform: translate(62vw, -12px) scaleX(-1); }
-      75%  { transform: translate(41vw, 0px) scaleX(-1); }
+      12%  { transform: translate(22vw, -12px) scaleX(1); }
+      25%  { transform: translate(44vw, 0px) scaleX(1); }
+      37%  { transform: translate(64vw, -12px) scaleX(1); }
+      49%  { transform: translate(80vw, 0px) scaleX(1); }
+      50%  { transform: translate(80vw, 0px) scaleX(-1); }
+      62%  { transform: translate(60vw, -12px) scaleX(-1); }
+      75%  { transform: translate(40vw, 0px) scaleX(-1); }
       87%  { transform: translate(20vw, -12px) scaleX(-1); }
       99%  { transform: translate(2vw, 0px) scaleX(-1); }
       100% { transform: translate(2vw, 0px) scaleX(1); }
@@ -327,7 +358,7 @@
   <header class="topbar">
     <div class="wrap bar-row">
       <div class="brand">
-        <div class="logo" id="brand-logo">
+        <div class="logo">
           <img src="img/logo.jpg" alt="Pollos Orinoco" onerror="this.parentNode.textContent='PO'">
         </div>
         <div>
@@ -351,7 +382,14 @@
       var rate = Number(localStorage.getItem("po_bcv")) || 50.00;
       var activeCat = null;
       var cart = {};
-      var customer = { name: "", mode: "Mostrador", note: "" };
+      var lastTicket = "";
+      var customer = {
+        name: "",
+        mode: "Mostrador",
+        zone: "Norte",
+        day: "Domingo",
+        note: ""
+      };
 
       var CATEGORIAS = [
         {
@@ -381,67 +419,103 @@
       ];
 
       var PRODUCTOS = [
-        { id: "s10-entero", cat: "sacos10", morph: "saco10", img: "img/entero-10.jpg", name: "Pollo entero (10 kg)", usd: 28.00 },
-        { id: "s10-muslo", cat: "sacos10", morph: "saco10", img: "img/muslo-10.jpg", name: "Muslo completo (10 kg)", usd: 26.50 },
-        { id: "s10-medio", cat: "sacos10", morph: "saco10", img: "img/medio-10.jpg", name: "Medio pollo brasa (10 kg)", usd: 29.00 },
-        { id: "s5-pechuga", cat: "sacos5", morph: "saco5", img: "img/pechuga-5.jpg", name: "Pechuga sin hueso (5 kg)", usd: 19.00 },
-        { id: "s5-mechar", cat: "sacos5", morph: "saco5", img: "img/mechar-5.jpg", name: "Pechuga para mechar (5 kg)", usd: 18.00 },
-        { id: "s5-alas", cat: "sacos5", morph: "saco5", img: "img/alas-5.jpg", name: "Alas seleccionadas (5 kg)", usd: 15.50 },
-        { id: "det-entero", cat: "detal", morph: "beneficiado", img: "img/entero-1.jpg", name: "Pollo entero (1 kg)", usd: 3.10 },
-        { id: "det-pechuga", cat: "detal", morph: "pechuga", img: "img/pechuga-1.jpg", name: "Pechuga / milanesa (1 kg)", usd: 4.40 },
-        { id: "det-muslo", cat: "detal", morph: "muslo", img: "img/muslo-1.jpg", name: "Muslo y contramuslo (1 kg)", usd: 2.95 },
-        { id: "det-alas", cat: "detal", morph: "muslo", img: "img/alas-1.jpg", name: "Alas frescas (1 kg)", usd: 3.40 },
-        { id: "lote-p", cat: "combos", morph: "beneficiado", img: "img/lote-p.jpg", name: "Lote clasificado P (5 und)", usd: 16.50 },
-        { id: "lote-m", cat: "combos", morph: "beneficiado", img: "img/lote-m.jpg", name: "Lote clasificado M (5 und)", usd: 21.00 },
-        { id: "lote-g", cat: "combos", morph: "beneficiado", img: "img/lote-g.jpg", name: "Lote clasificado G (5 und)", usd: 25.50 }
+        { id: "s10-entero", cat: "sacos10", morph: "saco10", img: "img/entero-10.jpg", name: "Pollo entero (10 kg)", usd: 49.00 },
+        { id: "s10-muslo", cat: "sacos10", morph: "saco10", img: "img/muslo-10.jpg", name: "Muslo completo (10 kg)", usd: 49.00 },
+        { id: "s10-medio", cat: "sacos10", morph: "saco10", img: "img/medio-10.jpg", name: "Medio pollo brasa (10 kg)", usd: 51.00 },
+        { id: "s5-alas", cat: "sacos5", morph: "saco5", img: "img/alas-5.jpg", name: "Alas seleccionadas (5 kg)", usd: 26.50 },
+        { id: "s5-mechar", cat: "sacos5", morph: "saco5", img: "img/mechar-5.jpg", name: "Pechuga para mechar (5 kg)", usd: 37.50 },
+        { id: "s5-pechuga", cat: "sacos5", morph: "saco5", img: "img/pechuga-5.jpg", name: "Pechuga sin hueso (5 kg)", usd: 39.50 },
+        { id: "det-entero", cat: "detal", morph: "beneficiado", img: "img/entero-1.jpg", name: "Pollo entero (1 kg)", usd: 5.15 },
+        { id: "det-muslo", cat: "detal", morph: "muslo", img: "img/muslo-1.jpg", name: "Muslo y contramuslo (1 kg)", usd: 5.15 },
+        { id: "det-alas", cat: "detal", morph: "alas", img: "img/alas-1.jpg", name: "Alas frescas (1 kg)", usd: 5.50 },
+        { id: "det-pechuga", cat: "detal", morph: "pechuga", img: "img/pechuga-1.jpg", name: "Pechuga / milanesa (1 kg)", usd: 8.30 },
+        { id: "lote-p", cat: "combos", morph: "loteP", img: "img/lote-p.jpg", name: "Lote clasificado P (5 und)", usd: 38.00 },
+        { id: "lote-m", cat: "combos", morph: "loteM", img: "img/lote-m.jpg", name: "Lote clasificado M (5 und)", usd: 47.50 },
+        { id: "lote-g", cat: "combos", morph: "loteG", img: "img/lote-g.jpg", name: "Lote clasificado G (5 und)", usd: 56.50 }
       ];
+      function makeLoteSvg(sizeTag) {
+        return (
+          '<svg width="64" height="54" viewBox="0 0 72 60" fill="none">' +
+          '<defs><linearGradient id="gTray' + sizeTag + '" x1="0" y1="18" x2="0" y2="50" gradientUnits="userSpaceOnUse">' +
+          '<stop stop-color="#e0f2fe"/><stop offset="1" stop-color="#bae6fd"/></linearGradient>' +
+          '<radialGradient id="gBird' + sizeTag + '" cx="36" cy="30" r="18" gradientUnits="userSpaceOnUse">' +
+          '<stop stop-color="#fef9c3"/><stop offset="1" stop-color="#f59e0b"/></radialGradient></defs>' +
+          '<rect x="5" y="19" width="62" height="29" rx="9" fill="#0369a1" stroke="#0c4a6e" stroke-width="2"/>' +
+          '<rect x="8" y="22" width="56" height="23" rx="7" fill="url(#gTray' + sizeTag + ')"/>' +
+          '<ellipse cx="36" cy="34" rx="18" ry="10.5" fill="url(#gBird' + sizeTag + ')" stroke="#78350f" stroke-width="2"/>' +
+          '<circle cx="19" cy="31" r="3.6" fill="#fde68a" stroke="#78350f" stroke-width="1.6"/>' +
+          '<circle cx="53" cy="31" r="3.6" fill="#fde68a" stroke="#78350f" stroke-width="1.6"/>' +
+          '<rect x="47" y="11" width="19" height="14" rx="4" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>' +
+          '<text x="56.5" y="21.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">' + sizeTag + '</text>' +
+          '</svg>'
+        );
+      }
+
       var SPRITES = {
         pollo:
-          '<svg width="56" height="50" viewBox="0 0 64 56" fill="none">' +
-          '<g class="leg-l" stroke="#d97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M24 38v10M24 48l-4 3M24 48l1 3.5M24 48l4 2.5"/></g>' +
-          '<g class="leg-r" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M33 38v10M33 48l-3.5 3M33 48l1 3.5M33 48l4 2.5"/></g>' +
-          '<path d="M13 24c-5-4-8-2-6 3-3 1-3 5 1 6-1 3 3 5 7 3" fill="#fef3c7" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>' +
-          '<path d="M15 26c1-8 9-12 18-10 4-6 9-9 14-7 4 1.5 6 6 5 11-.8 4-2 7-2 10-.5 7-7 11-18 11-11 0-18-6-17-15Z" fill="#fffbeb" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/>' +
-          '<path d="M21 26c5-2 12-1 14 4-2 5-10 7-15 3 2-1 3-2 1-3 2-1 2-3 0-4Z" fill="#f3ece1" stroke="#78350f" stroke-width="1.8" stroke-linejoin="round"/>' +
-          '<path d="M40 9c1-4 4-4 4.5-.5 1.8-3 4.5-1.5 3.8 2 1.8-1 3.2 1.2 1.7 3" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4" stroke-linejoin="round"/>' +
-          '<polygon points="51.5,14 59,16.5 51.5,19.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5" stroke-linejoin="round"/>' +
-          '<path d="M49 19.5c2 1.8 1.5 5-.6 4.8-1.6-.2-1.8-3-.4-4.8Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>' +
-          '<circle cx="47.5" cy="14.5" r="1.9" fill="#1f1914"/>' +
-          '<circle cx="48.1" cy="13.9" r="0.6" fill="#ffffff"/>' +
+          '<svg width="64" height="54" viewBox="0 0 72 60" fill="none">' +
+          '<defs><linearGradient id="gBody" x1="18" y1="12" x2="54" y2="45" gradientUnits="userSpaceOnUse">' +
+          '<stop stop-color="#fffdf5"/><stop offset="1" stop-color="#f3e5c8"/></linearGradient></defs>' +
+          '<g class="leg-l" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M26 40v11M26 51l-4.5 3M26 51l1 3.5M26 51l4.5 2.5"/></g>' +
+          '<g class="leg-r" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M36 40v11M36 51l-4 3M36 51l1 3.5M36 51l4.5 2.5"/></g>' +
+          '<path d="M14 25c-5-4-9-2-6.5 3.5-3.2 1-3 5.2 1.2 6.2-1 3.2 3.2 5.2 7.5 3" fill="#fde68a" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M16 28c1.2-9 10-13 20-11 4.5-6.5 10-9.5 15.5-7.5 4.4 1.6 6.6 6.4 5.5 11.8-.9 4.2-2.2 7.5-2.2 10.6-.6 7.5-7.8 11.8-20 11.8-12 0-19.8-6.4-18.8-15.7Z" fill="url(#gBody)" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/>' +
+          '<path d="M23 27.5c5.5-2.2 13.5-1.1 15.5 4.3-2.2 5.4-11 7.5-16.5 3.2 2.2-1.1 3.2-2.2 1-3.2 2.2-1.1 2.2-3.2 0-4.3Z" fill="#ede2cf" stroke="#78350f" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '<path d="M44 9.5c1.1-4.2 4.4-4.2 5-.6 2-3.2 5-1.6 4.2 2.1 2-1 3.5 1.3 1.9 3.2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4" stroke-linejoin="round"/>' +
+          '<polygon points="57,15 65.5,17.8 57,21" fill="#f59e0b" stroke="#78350f" stroke-width="1.5" stroke-linejoin="round"/>' +
+          '<path d="M54 21c2.2 2 1.6 5.4-.7 5.2-1.7-.2-2-3.2-.4-5.2Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>' +
+          '<circle cx="52.8" cy="15.5" r="2" fill="#1f1914"/><circle cx="53.4" cy="14.9" r="0.65" fill="#ffffff"/>' +
           '</svg>',
         pechuga:
-          '<svg width="56" height="50" viewBox="0 0 64 56" fill="none">' +
-          '<rect x="6" y="18" width="52" height="26" rx="8" fill="#fef3c7" stroke="#78350f" stroke-width="2.2"/>' +
-          '<path d="M14 33c0-7 8-11 19-9.5 8 1 13 4.5 13 9.2 0 4.5-6.5 6.3-16 6.3-9.5 0-16-1.8-16-6Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="2"/>' +
-          '<path d="M22 28c5-1.5 11-1.5 16 1" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<svg width="64" height="54" viewBox="0 0 72 60" fill="none">' +
+          '<defs><linearGradient id="gFillet" x1="14" y1="22" x2="54" y2="42" gradientUnits="userSpaceOnUse">' +
+          '<stop stop-color="#fce7f3"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>' +
+          '<rect x="5" y="17" width="62" height="31" rx="9" fill="#1f2937" stroke="#111827" stroke-width="2"/>' +
+          '<rect x="8" y="20" width="56" height="25" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>' +
+          '<path d="M13 33c0-7 7.5-11 17-9.2 6.8 1 10.8 4.4 10.8 8.8 0 4.4-5.6 6.6-14.2 6.6-8 0-13.6-1.8-13.6-6.2Z" fill="url(#gFillet)" stroke="#9d174d" stroke-width="1.6"/>' +
+          '<path d="M35 34c0-6 5.8-9.2 13.5-8.2 5.8.9 9.5 3.8 9.5 7.6 0 3.8-5 5.6-11.8 5.6-6.8 0-11.2-1.5-11.2-5Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.5"/>' +
+          '<path d="M11 22l16 21" stroke="#ffffff" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round"/>' +
           '</svg>',
         muslo:
-          '<svg width="56" height="50" viewBox="0 0 64 56" fill="none">' +
-          '<rect x="6" y="18" width="52" height="26" rx="8" fill="#fef3c7" stroke="#78350f" stroke-width="2.2"/>' +
-          '<path d="M36 31l10 3.5" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>' +
-          '<ellipse cx="27" cy="30.5" rx="11.5" ry="7.2" fill="#fdba74" stroke="#78350f" stroke-width="2"/>' +
-          '<circle cx="47.5" cy="35" r="3.2" fill="#fffbeb" stroke="#78350f" stroke-width="1.8"/>' +
+          '<svg width="64" height="54" viewBox="0 0 72 60" fill="none">' +
+          '<defs><linearGradient id="gDrum" x1="14" y1="22" x2="42" y2="42" gradientUnits="userSpaceOnUse">' +
+          '<stop stop-color="#fed7aa"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs>' +
+          '<rect x="5" y="17" width="62" height="31" rx="9" fill="#1f2937" stroke="#111827" stroke-width="2"/>' +
+          '<rect x="8" y="20" width="56" height="25" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>' +
+          '<path d="M39 32.5l14 4.2" stroke="#f5f5f4" stroke-width="5.2" stroke-linecap="round"/>' +
+          '<path d="M39 32.5l14 4.2" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/>' +
+          '<path d="M14 32.5c0-5.6 7-9.2 16-8.2 7.6 1 12.2 4.4 11.8 8.4-.4 4.2-6 6.8-14 6.8-8 0-13.8-2.6-13.8-7Z" fill="url(#gDrum)" stroke="#7c2d12" stroke-width="1.7"/>' +
+          '<circle cx="54.5" cy="35.6" r="2.8" fill="#fafaf9" stroke="#78350f" stroke-width="1.4"/>' +
+          '<circle cx="53.6" cy="38.6" r="2.6" fill="#fafaf9" stroke="#78350f" stroke-width="1.4"/>' +
           '</svg>',
-        beneficiado:
-          '<svg width="56" height="50" viewBox="0 0 64 56" fill="none">' +
-          '<rect x="6" y="20" width="52" height="24" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>' +
-          '<ellipse cx="32" cy="30" rx="16" ry="9.5" fill="#fde68a" stroke="#78350f" stroke-width="2"/>' +
-          '<circle cx="17" cy="27" r="3.4" fill="#fde68a" stroke="#78350f" stroke-width="1.8"/>' +
-          '<circle cx="47" cy="27" r="3.4" fill="#fde68a" stroke="#78350f" stroke-width="1.8"/>' +
+        alas:
+          '<svg width="64" height="54" viewBox="0 0 72 60" fill="none">' +
+          '<rect x="5" y="17" width="62" height="31" rx="9" fill="#1f2937" stroke="#111827" stroke-width="2"/>' +
+          '<rect x="8" y="20" width="56" height="25" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>' +
+          '<path d="M14 36l9-10 11 4-4 8-16-2Z" fill="#fdba74" stroke="#7c2d12" stroke-width="1.7" stroke-linejoin="round"/>' +
+          '<path d="M37 37l9-11 12 5-5 8-16-2Z" fill="#fb923c" stroke="#7c2d12" stroke-width="1.7" stroke-linejoin="round"/>' +
           '</svg>',
+        beneficiado: makeLoteSvg("1k"),
+        loteP: makeLoteSvg("P"),
+        loteM: makeLoteSvg("M"),
+        loteG: makeLoteSvg("G"),
         saco5:
-          '<svg width="56" height="50" viewBox="0 0 64 56" fill="none">' +
-          '<path d="M20 10h24l-3.5 6.5h-17L20 10Z" fill="#f59e0b" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>' +
-          '<rect x="12" y="16.5" width="40" height="31" rx="7" fill="#fffbeb" stroke="#78350f" stroke-width="2.2"/>' +
-          '<text x="32" y="36" text-anchor="middle" font-size="12.5" font-weight="900" fill="#78350f">5 kg</text>' +
+          '<svg width="64" height="54" viewBox="0 0 72 60" fill="none">' +
+          '<path d="M20 9h32l-4.5 7.5h-23L20 9Z" fill="#f59e0b" stroke="#78350f" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '<rect x="24" y="15" width="24" height="3.2" rx="1.6" fill="#78350f"/>' +
+          '<rect x="12" y="18" width="48" height="34" rx="8" fill="#fffbeb" stroke="#78350f" stroke-width="2.1"/>' +
+          '<rect x="17" y="23" width="38" height="22" rx="4.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>' +
+          '<text x="36" y="38" text-anchor="middle" font-size="12.5" font-weight="900" fill="#78350f">5 kg</text>' +
           '</svg>',
         saco10:
-          '<svg width="56" height="50" viewBox="0 0 64 56" fill="none">' +
-          '<path d="M18 8h28l-4 7H22l-4-7Z" fill="#d97706" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>' +
-          '<rect x="9" y="15" width="46" height="33" rx="7" fill="#fef3c7" stroke="#78350f" stroke-width="2.2"/>' +
-          '<text x="32" y="36" text-anchor="middle" font-size="12" font-weight="900" fill="#78350f">10 kg</text>' +
+          '<svg width="64" height="54" viewBox="0 0 72 60" fill="none">' +
+          '<path d="M18 7h36l-5 8H23l-5-8Z" fill="#d97706" stroke="#78350f" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '<rect x="22" y="13.5" width="28" height="3.4" rx="1.7" fill="#78350f"/>' +
+          '<rect x="9" y="16.8" width="54" height="36" rx="8" fill="#fef3c7" stroke="#78350f" stroke-width="2.1"/>' +
+          '<rect x="14" y="22" width="44" height="24" rx="4.5" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>' +
+          '<text x="36" y="38" text-anchor="middle" font-size="12.5" font-weight="900" fill="#78350f">10 kg</text>' +
           '</svg>'
       };
 
@@ -515,9 +589,14 @@
             allItems.push({ p: p, q: q, sub: sub });
           }
         }
+        var pairs = Math.min(cart["s5-pechuga"] || 0, cart["s5-alas"] || 0);
+        var comboDiscount = Math.round(pairs * 2.5 * 100) / 100;
+        var finalUsd = Math.max(0, Math.round((allUsd - comboDiscount) * 100) / 100);
         return {
           catUsd: Math.round(catUsd * 100) / 100,
-          allUsd: Math.round(allUsd * 100) / 100,
+          pairs: pairs,
+          comboDiscount: comboDiscount,
+          allUsd: finalUsd,
           allItems: allItems
         };
       }
@@ -527,6 +606,21 @@
         line.appendChild(el("strong", "", label + " "));
         line.appendChild(document.createTextNode(text));
         parent.appendChild(line);
+      }
+
+      function makeSelectField(labelText, options, currentVal, onChange) {
+        var wrap = el("div", "field");
+        wrap.appendChild(el("label", "", labelText));
+        var sel = document.createElement("select");
+        options.forEach(function (op) {
+          var o = el("option", "", op);
+          o.value = op;
+          if (currentVal === op) o.selected = true;
+          sel.appendChild(o);
+        });
+        sel.onchange = function () { onChange(sel.value); };
+        wrap.appendChild(sel);
+        return wrap;
       }
 
       function renderHome(root) {
@@ -547,8 +641,9 @@
 
         var info = el("section", "info-card");
         addInfoLine(info, "Pagos:", "Pago Móvil (tasa BCV del día), divisas en efectivo y transferencia.");
-        addInfoLine(info, "Entrega:", "Retiro en mostrador y delivery en Maturín (Santa Cruz y zonas cercanas).");
+        addInfoLine(info, "Entrega:", "Retiro en mostrador y delivery en toda Maturín (tarifa según sector).");
         addInfoLine(info, "Horario:", "Lunes a sábado, 7:30 a. m. a 5:30 p. m.");
+        addInfoLine(info, "Comida rápida:", "Ahorra $2,50 por cada par combinado (pechuga 5 kg + alas 5 kg).");
         root.appendChild(info);
       }
 
@@ -626,6 +721,11 @@
 
         var totalsDiv = el("div", "totals");
         totalsDiv.appendChild(el("span", "", catObj.title + ": $" + t.catUsd.toFixed(2) + " · " + bs(t.catUsd)));
+        if (t.comboDiscount > 0) {
+          totalsDiv.appendChild(
+            el("span", "promo-note", "Tarifa comida rápida (" + t.pairs + " par): -$" + t.comboDiscount.toFixed(2))
+          );
+        }
         totalsDiv.appendChild(el("strong", "", "Total pedido: $" + t.allUsd.toFixed(2) + " · " + bs(t.allUsd)));
         form.appendChild(totalsDiv);
 
@@ -639,18 +739,24 @@
         fName.appendChild(inName);
         form.appendChild(fName);
 
-        var fMode = el("div", "field");
-        fMode.appendChild(el("label", "", "Entrega"));
-        var selMode = document.createElement("select");
-        ["Mostrador", "Delivery Maturín"].forEach(function (op) {
-          var o = el("option", "", op);
-          o.value = op;
-          if (customer.mode === op) o.selected = true;
-          selMode.appendChild(o);
-        });
-        selMode.onchange = function () { customer.mode = selMode.value; };
-        fMode.appendChild(selMode);
-        form.appendChild(fMode);
+        form.appendChild(
+          makeSelectField("Entrega", ["Mostrador", "Delivery Maturín"], customer.mode, function (v) {
+            customer.mode = v;
+          })
+        );
+
+        var rowZD = el("div", "two-col");
+        rowZD.appendChild(
+          makeSelectField("Zona", ["Norte", "Sur", "Este", "Oeste"], customer.zone, function (v) {
+            customer.zone = v;
+          })
+        );
+        rowZD.appendChild(
+          makeSelectField("Día", ["Domingo", "Lunes", "Inmediato"], customer.day, function (v) {
+            customer.day = v;
+          })
+        );
+        form.appendChild(rowZD);
 
         var fNote = el("div", "field");
         fNote.appendChild(el("label", "", "Dirección o nota (opcional)"));
@@ -666,7 +772,7 @@
         err.hidden = true;
         form.appendChild(err);
 
-        var send = el("button", "send-btn", "Pedir por WhatsApp");
+        var send = el("button", "wa-btn", "Pedir por WhatsApp");
         send.type = "submit";
         form.appendChild(send);
 
@@ -691,10 +797,13 @@
           }
           morphPet(topItem.p.morph, true);
 
+          var code = "PO-" + String(Math.floor(1000 + Math.random() * 9000));
+          var stamp = new Date().toLocaleString("es-VE");
           var lines = [
-            "Pedido Pollos Orinoco (Maturín)",
+            "TICKET " + code + " — Pollos Orinoco (Maturín)",
+            "Fecha: " + stamp,
             "Cliente: " + customer.name.trim(),
-            "Entrega: " + customer.mode
+            "Entrega: " + customer.mode + " · Zona: " + customer.zone + " · Día: " + customer.day
           ];
           if (customer.note.trim()) lines.push("Nota/Dir: " + customer.note.trim());
           lines.push("Tasa BCV: " + rate.toFixed(2).replace(".", ",") + " Bs", "");
@@ -702,49 +811,13 @@
             var it = cur.allItems[j];
             lines.push(it.q + " x " + it.p.name + " — $" + it.sub.toFixed(2) + " (" + bs(it.sub) + ")");
           }
+          if (cur.comboDiscount > 0) {
+            lines.push("Descuento comida rápida (" + cur.pairs + " par): -$" + cur.comboDiscount.toFixed(2));
+          }
           lines.push("", "Total: $" + cur.allUsd.toFixed(2) + " / " + bs(cur.allUsd));
 
-          var waUrl = "https://wa.me" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+          lastTicket = lines.join("\n");
+          render();
+
+          var waUrl = "https://wa.me" + WHATSAPP + "?text=" + encodeURIComponent(lastTicket);
           window.open(waUrl, "_blank", "noopener");
-        };
-
-        root.appendChild(form);
-      }
-
-      function render() {
-        document.getElementById("bcv-pill").textContent =
-          "BCV: " + rate.toFixed(2).replace(".", ",") + " Bs";
-        var root = document.getElementById("app");
-        root.innerHTML = "";
-        if (!activeCat) {
-          renderHome(root);
-          return;
-        }
-        for (var i = 0; i < CATEGORIAS.length; i++) {
-          if (CATEGORIAS[i].id === activeCat) {
-            renderCategory(root, CATEGORIAS[i]);
-            return;
-          }
-        }
-        renderHome(root);
-      }
-
-      fetch("https://dolarapi.com")
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          var v = parseFloat(d && (d.promedio || d.venta || d.compra));
-          if (v > 0) {
-            rate = Math.round(v * 100) / 100;
-            localStorage.setItem("po_bcv", String(rate));
-            render();
-          }
-        })
-        .catch(function () {});
-
-      setPetForm("pollo");
-      schedulePeck();
-      render();
-    })();
-  </script>
-</body>
-</html>
