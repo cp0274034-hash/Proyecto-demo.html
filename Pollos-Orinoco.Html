@@ -1036,6 +1036,173 @@
     });
   })();
 </script>
+<style>
+  .po-mini-pago {
+    padding: 9px 10px !important;
+    border-radius: 12px !important;
+    background: rgba(24, 12, 5, 0.95) !important;
+    border: 1px solid rgba(253, 230, 138, 0.42) !important;
+    text-align: left !important;
+    line-height: 1.35 !important;
+  }
+
+  .po-mini-pago,
+  .po-mini-pago * {
+    text-shadow: none !important;
+    letter-spacing: 0 !important;
+  }
+
+  .po-pm-titulo {
+    display: block !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #fde68a !important;
+    padding-bottom: 5px !important;
+    margin-bottom: 6px !important;
+    border-bottom: 1px solid rgba(254, 243, 199, 0.18) !important;
+  }
+
+  .po-pm-fila {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .po-pm-dato {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: break-word !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #fffaf0 !important;
+    line-height: 1.3 !important;
+  }
+
+  .po-pm-sub {
+    display: block !important;
+    font-size: 9.5px !important;
+    font-weight: 400 !important;
+    color: rgba(255, 250, 240, 0.78) !important;
+  }
+
+  .po-pm-btn {
+    flex-shrink: 0 !important;
+    min-width: 28px !important;
+    height: 26px !important;
+    padding: 0 7px !important;
+    border: none !important;
+    border-radius: 7px !important;
+    background: #fef3c7 !important;
+    color: #78350f !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+  }
+
+  .po-pm-btn.ok {
+    background: #86efac !important;
+    color: #14532d !important;
+  }
+
+  .po-pm-todo {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 7px !important;
+    padding: 7px 8px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    background: #f59e0b !important;
+    color: #1c0f06 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+    cursor: pointer !important;
+  }
+
+  .po-pm-todo.ok {
+    background: #86efac !important;
+    color: #14532d !important;
+  }
+</style>
+
+<script>
+  (function () {
+    const todoTexto =
+      "Pago Móvil\nBanco: 0102 (Banco de Venezuela)\nCédula: 26533415\nTeléfono: 04121682676";
+
+    function copiar(valor, btn, textoInicial) {
+      const confirmar = () => {
+        btn.textContent = textoInicial === "📋" ? "✅" : "✅ Copiado";
+        btn.classList.add("ok");
+        setTimeout(() => {
+          btn.textContent = textoInicial;
+          btn.classList.remove("ok");
+        }, 1400);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(valor).then(confirmar).catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = valor;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (_) {}
+          document.body.removeChild(ta);
+          confirmar();
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = valor;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        confirmar();
+      }
+    }
+
+    function ordenarTexto() {
+      document.querySelectorAll(".po-mini-pago").forEach((caja) => {
+        caja.innerHTML =
+          '<span class="po-pm-titulo">📲 Pago Móvil</span>' +
+          '<div class="po-pm-fila">' +
+            '<div class="po-pm-dato">🏦 0102<span class="po-pm-sub">Banco de Venezuela</span></div>' +
+            '<button type="button" class="po-pm-btn" data-copy="0102">📋</button>' +
+          '</div>' +
+          '<div class="po-pm-fila">' +
+            '<div class="po-pm-dato">🪪 26533415<span class="po-pm-sub">Cédula</span></div>' +
+            '<button type="button" class="po-pm-btn" data-copy="26533415">📋</button>' +
+          '</div>' +
+          '<div class="po-pm-fila">' +
+            '<div class="po-pm-dato">📞 04121682676<span class="po-pm-sub">Teléfono</span></div>' +
+            '<button type="button" class="po-pm-btn" data-copy="04121682676">📋</button>' +
+          '</div>' +
+          '<button type="button" class="po-pm-todo" data-copy-all="1">📋 Copiar datos</button>';
+
+        caja.onclick = (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const btn = e.target.closest("button");
+          if (!btn) return;
+          if (btn.dataset.copyAll) {
+            copiar(todoTexto, btn, "📋 Copiar datos");
+          } else if (btn.dataset.copy) {
+            copiar(btn.dataset.copy, btn, "📋");
+          }
+        };
+      });
+    }
+
+    setTimeout(ordenarTexto, 1950);
+  })();
+</script>
 
 </body>
 </html>
