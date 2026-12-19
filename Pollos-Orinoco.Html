@@ -47,14 +47,7 @@
     }
 
     .wrap { max-width: 720px; margin: 0 auto; }
-
-    .bar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
+    .bar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
     .logo {
@@ -136,7 +129,6 @@
     }
 
     .cat-btn:active { transform: scale(0.98); }
-
     .cat-title, .cat-sub { position: relative; z-index: 2; color: #ffffff; }
     .cat-title { font-size: 16px; font-weight: 800; line-height: 1.2; }
     .cat-sub { font-size: 11.5px; color: rgba(255, 255, 255, 0.88); margin-top: 3px; }
@@ -154,7 +146,6 @@
     }
 
     .info-card strong { color: var(--accent-dark); }
-
     .view-head {
       display: flex;
       align-items: center;
@@ -230,7 +221,6 @@
       display: grid;
       gap: 10px;
     }
-
     .totals {
       border-bottom: 1px solid var(--line);
       padding-bottom: 8px;
@@ -263,6 +253,9 @@
       color: #ffffff;
       font-size: 14px;
       font-weight: 800;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
     }
 
     .copy-btn {
@@ -305,7 +298,6 @@
       pointer-events: none;
       overflow: hidden;
     }
-
     .pet-walker {
       position: absolute;
       left: 0;
@@ -391,47 +383,40 @@
         note: ""
       };
 
+      var pexelsHost = "images." + "pexels" + ".com";
+      function pexelsFoto(id) {
+        return "https:/" + "/" + pexelsHost + "/photos/" + id +
+          "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&w=600";
+      }
+
+      var FOTOS = {
+        entero: pexelsFoto("ID_ENTERO"),
+        pechuga: pexelsFoto("ID_PECHUGA"),
+        muslo: pexelsFoto("ID_MUSLO"),
+        alas: pexelsFoto("ID_ALAS")
+      };
+
       var CATEGORIAS = [
-        {
-          id: "sacos10",
-          img: "img/cat-sacos-10.jpg",
-          title: "Sacos 10 kg",
-          sub: "Para polleras y asaderos"
-        },
-        {
-          id: "sacos5",
-          img: "img/cat-sacos-5.jpg",
-          title: "Sacos 5 kg",
-          sub: "Comida rápida y empanaderías"
-        },
-        {
-          id: "detal",
-          img: "img/cat-detal.jpg",
-          title: "Pollos al detal",
-          sub: "Fresco del día por kilo"
-        },
-        {
-          id: "combos",
-          img: "img/cat-combos.jpg",
-          title: "Combos y lotes",
-          sub: "Tallas P / M / G listas"
-        }
+        { id: "sacos10", img: FOTOS.entero, title: "Sacos 10 kg", sub: "Para polleras y asaderos" },
+        { id: "sacos5", img: FOTOS.pechuga, title: "Sacos 5 kg", sub: "Comida rápida y empanaderías" },
+        { id: "detal", img: FOTOS.muslo, title: "Pollos al detal", sub: "Fresco del día por kilo" },
+        { id: "combos", img: FOTOS.alas, title: "Combos y lotes", sub: "Tallas P / M / G listas" }
       ];
 
       var PRODUCTOS = [
-        { id: "s10-entero", cat: "sacos10", morph: "saco10", img: "img/entero-10.jpg", name: "Pollo entero (10 kg)", usd: 49.00 },
-        { id: "s10-muslo", cat: "sacos10", morph: "saco10", img: "img/muslo-10.jpg", name: "Muslo completo (10 kg)", usd: 49.00 },
-        { id: "s10-medio", cat: "sacos10", morph: "saco10", img: "img/medio-10.jpg", name: "Medio pollo brasa (10 kg)", usd: 51.00 },
-        { id: "s5-alas", cat: "sacos5", morph: "saco5", img: "img/alas-5.jpg", name: "Alas seleccionadas (5 kg)", usd: 26.50 },
-        { id: "s5-mechar", cat: "sacos5", morph: "saco5", img: "img/mechar-5.jpg", name: "Pechuga para mechar (5 kg)", usd: 37.50 },
-        { id: "s5-pechuga", cat: "sacos5", morph: "saco5", img: "img/pechuga-5.jpg", name: "Pechuga sin hueso (5 kg)", usd: 39.50 },
-        { id: "det-entero", cat: "detal", morph: "beneficiado", img: "img/entero-1.jpg", name: "Pollo entero (1 kg)", usd: 5.15 },
-        { id: "det-muslo", cat: "detal", morph: "muslo", img: "img/muslo-1.jpg", name: "Muslo y contramuslo (1 kg)", usd: 5.15 },
-        { id: "det-alas", cat: "detal", morph: "alas", img: "img/alas-1.jpg", name: "Alas frescas (1 kg)", usd: 5.50 },
-        { id: "det-pechuga", cat: "detal", morph: "pechuga", img: "img/pechuga-1.jpg", name: "Pechuga / milanesa (1 kg)", usd: 8.30 },
-        { id: "lote-p", cat: "combos", morph: "loteP", img: "img/lote-p.jpg", name: "Lote clasificado P (5 und)", usd: 38.00 },
-        { id: "lote-m", cat: "combos", morph: "loteM", img: "img/lote-m.jpg", name: "Lote clasificado M (5 und)", usd: 47.50 },
-        { id: "lote-g", cat: "combos", morph: "loteG", img: "img/lote-g.jpg", name: "Lote clasificado G (5 und)", usd: 56.50 }
+        { id: "s10-entero", cat: "sacos10", morph: "saco10", img: FOTOS.entero, name: "Pollo entero (10 kg)", usd: 49.00 },
+        { id: "s10-muslo", cat: "sacos10", morph: "saco10", img: FOTOS.muslo, name: "Muslo completo (10 kg)", usd: 49.00 },
+        { id: "s10-medio", cat: "sacos10", morph: "saco10", img: FOTOS.entero, name: "Medio pollo brasa (10 kg)", usd: 51.00 },
+        { id: "s5-alas", cat: "sacos5", morph: "saco5", img: FOTOS.alas, name: "Alas seleccionadas (5 kg)", usd: 26.50 },
+        { id: "s5-mechar", cat: "sacos5", morph: "saco5", img: FOTOS.pechuga, name: "Pechuga para mechar (5 kg)", usd: 37.50 },
+        { id: "s5-pechuga", cat: "sacos5", morph: "saco5", img: FOTOS.pechuga, name: "Pechuga sin hueso (5 kg)", usd: 39.50 },
+        { id: "det-entero", cat: "detal", morph: "beneficiado", img: FOTOS.entero, name: "Pollo entero (1 kg)", usd: 5.15 },
+        { id: "det-muslo", cat: "detal", morph: "muslo", img: FOTOS.muslo, name: "Muslo y contramuslo (1 kg)", usd: 5.15 },
+        { id: "det-alas", cat: "detal", morph: "alas", img: FOTOS.alas, name: "Alas frescas (1 kg)", usd: 5.50 },
+        { id: "det-pechuga", cat: "detal", morph: "pechuga", img: FOTOS.pechuga, name: "Pechuga / milanesa (1 kg)", usd: 8.30 },
+        { id: "lote-p", cat: "combos", morph: "loteP", img: FOTOS.entero, name: "Lote clasificado P (5 und)", usd: 38.00 },
+        { id: "lote-m", cat: "combos", morph: "loteM", img: FOTOS.entero, name: "Lote clasificado M (5 und)", usd: 47.50 },
+        { id: "lote-g", cat: "combos", morph: "loteG", img: FOTOS.entero, name: "Lote clasificado G (5 und)", usd: 56.50 }
       ];
       function makeLoteSvg(sizeTag) {
         return (
@@ -518,7 +503,6 @@
           '<text x="36" y="38" text-anchor="middle" font-size="12.5" font-weight="900" fill="#78350f">10 kg</text>' +
           '</svg>'
       };
-
       var walker = document.getElementById("pet-walker");
       var sprite = document.getElementById("pet-sprite");
       var grains = document.getElementById("pet-grains");
@@ -563,6 +547,7 @@
           }
         }, 5200);
       }
+
       function bs(usd) {
         var fixed = (usd * rate).toFixed(2).split(".");
         return fixed[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + fixed[1] + " Bs";
@@ -600,7 +585,6 @@
           allItems: allItems
         };
       }
-
       function addInfoLine(parent, label, text) {
         var line = el("p");
         line.appendChild(el("strong", "", label + " "));
@@ -647,7 +631,7 @@
         root.appendChild(info);
       }
 
-      function renderCategory(root, catObj) {
+      function renderCategoryItems(root, catObj) {
         var head = el("div", "view-head");
         var back = el("button", "back-btn", "← Categorías");
         back.type = "button";
@@ -685,7 +669,6 @@
             info.appendChild(el("div", "prod-sub", "Subtotal: $" + subUsd.toFixed(2) + " · " + bs(subUsd)));
           }
           card.appendChild(info);
-
           var qtyBox = el("div", "qty-box");
           if (q > 0) {
             var minus = el("button", "q-btn minus", "−");
@@ -714,7 +697,9 @@
           list.appendChild(card);
         });
         root.appendChild(list);
+      }
 
+      function renderCategoryForm(root, catObj) {
         var t = computeTotals(catObj.id);
         var form = el("form", "order-box");
         form.noValidate = true;
@@ -722,9 +707,7 @@
         var totalsDiv = el("div", "totals");
         totalsDiv.appendChild(el("span", "", catObj.title + ": $" + t.catUsd.toFixed(2) + " · " + bs(t.catUsd)));
         if (t.comboDiscount > 0) {
-          totalsDiv.appendChild(
-            el("span", "promo-note", "Tarifa comida rápida (" + t.pairs + " par): -$" + t.comboDiscount.toFixed(2))
-          );
+          totalsDiv.appendChild(el("span", "promo-note", "Tarifa comida rápida (" + t.pairs + " par): -$" + t.comboDiscount.toFixed(2)));
         }
         totalsDiv.appendChild(el("strong", "", "Total pedido: $" + t.allUsd.toFixed(2) + " · " + bs(t.allUsd)));
         form.appendChild(totalsDiv);
@@ -739,23 +722,10 @@
         fName.appendChild(inName);
         form.appendChild(fName);
 
-        form.appendChild(
-          makeSelectField("Entrega", ["Mostrador", "Delivery Maturín"], customer.mode, function (v) {
-            customer.mode = v;
-          })
-        );
-
+        form.appendChild(makeSelectField("Entrega", ["Mostrador", "Delivery Maturín"], customer.mode, function (v) { customer.mode = v; }));
         var rowZD = el("div", "two-col");
-        rowZD.appendChild(
-          makeSelectField("Zona", ["Norte", "Sur", "Este", "Oeste"], customer.zone, function (v) {
-            customer.zone = v;
-          })
-        );
-        rowZD.appendChild(
-          makeSelectField("Día", ["Domingo", "Lunes", "Inmediato"], customer.day, function (v) {
-            customer.day = v;
-          })
-        );
+        rowZD.appendChild(makeSelectField("Zona", ["Norte", "Sur", "Este", "Oeste"], customer.zone, function (v) { customer.zone = v; }));
+        rowZD.appendChild(makeSelectField("Día", ["Domingo", "Lunes", "Inmediato"], customer.day, function (v) { customer.day = v; }));
         form.appendChild(rowZD);
 
         var fNote = el("div", "field");
@@ -798,10 +768,9 @@
           morphPet(topItem.p.morph, true);
 
           var code = "PO-" + String(Math.floor(1000 + Math.random() * 9000));
-          var stamp = new Date().toLocaleString("es-VE");
           var lines = [
             "TICKET " + code + " — Pollos Orinoco (Maturín)",
-            "Fecha: " + stamp,
+            "Fecha: " + new Date().toLocaleString("es-VE"),
             "Cliente: " + customer.name.trim(),
             "Entrega: " + customer.mode + " · Zona: " + customer.zone + " · Día: " + customer.day
           ];
@@ -811,13 +780,67 @@
             var it = cur.allItems[j];
             lines.push(it.q + " x " + it.p.name + " — $" + it.sub.toFixed(2) + " (" + bs(it.sub) + ")");
           }
-          if (cur.comboDiscount > 0) {
-            lines.push("Descuento comida rápida (" + cur.pairs + " par): -$" + cur.comboDiscount.toFixed(2));
-          }
+          if (cur.comboDiscount > 0) lines.push("Descuento comida rápida (" + cur.pairs + " par): -$" + cur.comboDiscount.toFixed(2));
           lines.push("", "Total: $" + cur.allUsd.toFixed(2) + " / " + bs(cur.allUsd));
 
           lastTicket = lines.join("\n");
+          var waUrl = "https:/" + "/" + ("wa" + ".me") + "/" + WHATSAPP + "?text=" + encodeURIComponent(lastTicket);
           render();
+          window.location.href = waUrl;
+        };
 
-          var waUrl = "https://wa.me" + WHATSAPP + "?text=" + encodeURIComponent(lastTicket);
-          window.open(waUrl, "_blank", "noopener");
+        root.appendChild(form);
+        if (lastTicket) {
+          var tBox = el("section", "ticket-box");
+          tBox.appendChild(el("pre", "ticket-pre", lastTicket));
+          var directWa = el("a", "wa-btn", "Abrir chat en WhatsApp");
+          directWa.href = "https:/" + "/" + ("wa" + ".me") + "/" + WHATSAPP + "?text=" + encodeURIComponent(lastTicket);
+          directWa.target = "_blank";
+          directWa.rel = "noopener";
+          tBox.appendChild(directWa);
+          var copyBtn = el("button", "copy-btn", "Copiar ticket");
+          copyBtn.type = "button";
+          copyBtn.onclick = function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(lastTicket).then(function () { copyBtn.textContent = "Ticket copiado"; });
+            }
+          };
+          tBox.appendChild(copyBtn);
+          root.appendChild(tBox);
+        }
+      }
+
+      function render() {
+        document.getElementById("bcv-pill").textContent = "BCV: " + rate.toFixed(2).replace(".", ",") + " Bs";
+        var root = document.getElementById("app");
+        root.innerHTML = "";
+        if (!activeCat) { renderHome(root); return; }
+        for (var i = 0; i < CATEGORIAS.length; i++) {
+          if (CATEGORIAS[i].id === activeCat) {
+            renderCategoryItems(root, CATEGORIAS[i]);
+            renderCategoryForm(root, CATEGORIAS[i]);
+            return;
+          }
+        }
+        renderHome(root);
+      }
+
+      fetch("https:/" + "/" + ("ve." + "dolarapi" + ".com") + "/v1/dolares/oficial", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var v = parseFloat(d && (d.promedio || d.venta || d.compra));
+          if (v > 0) {
+            rate = Math.round(v * 100) / 100;
+            localStorage.setItem("po_bcv", String(rate));
+            render();
+          }
+        })
+        .catch(function () {});
+
+      setPetForm("pollo");
+      schedulePeck();
+      render();
+    })();
+  </script>
+</body>
+</html>
